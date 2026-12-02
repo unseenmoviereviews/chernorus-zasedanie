@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1d2b3a">
+<title>Заседание Правительства Северореченской Федерации</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5b6472; --paper:#f6f1e6; --card:#fffdf8; --line:#d9cfbb;
+  --navy:#1d2b3a; --navy2:#2a3d52; --gold:#b48a2c; --red:#a3271f; --green:#2f6b3a;
+  --serif: Georgia, "Times New Roman", "PT Serif", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  padding-bottom:env(safe-area-inset-bottom)}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px;font-family:var(--sans)}
+button{font-family:var(--sans);font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+header.top{background:var(--navy);color:#f3ead6;padding:calc(10px + env(safe-area-inset-top)) 0 10px;position:sticky;top:0;z-index:20;
+  box-shadow:0 2px 0 var(--gold)}
+.topbar{display:flex;align-items:center;gap:10px}
+.topbar .title{flex:1;min-width:0;font-family:var(--serif);font-size:15px;line-height:1.25}
+.topbar .title b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d9c48f;font-weight:normal}
+.timer{font-family:var(--mono);font-size:20px;background:#0f1822;border:1px solid #44566b;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.timer.warn{color:#ffcf6b;border-color:#ffcf6b}
+.timer.crit{color:#ff8d84;border-color:#ff8d84;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.5}}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#c9d2dc;margin-top:6px}
+.meta span b{color:#fff}
+.progress{height:4px;background:#0f1822;margin-top:8px;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);width:0}
+.emblem{width:40px;height:40px;flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.2}
+h1{font-size:27px;margin:.3em 0 .2em}
+h2{font-size:22px;margin:.2em 0 .4em}
+h3{font-size:18px;margin:0 0 .5em}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 16px;margin:14px 0;box-shadow:0 1px 0 #e8dfcc}
+.doc.hero{text-align:center;padding-top:22px;position:relative;overflow:hidden}
+.grif{position:absolute;top:12px;right:-38px;transform:rotate(35deg);background:var(--red);color:#fff;font-size:11px;letter-spacing:.12em;padding:3px 44px;font-family:var(--mono)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.small{font-size:14px;color:var(--muted)}
+.lead{font-size:17px}
+ol.rules{padding-left:22px;margin:.3em 0}
+ol.rules li{margin:.25em 0}
+label.f{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=number],input[inputmode],textarea{width:100%;padding:11px 12px;border:1px solid #b9ad94;border-radius:4px;background:#fff;color:var(--ink)}
+textarea{min-height:140px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:4px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px}
+.speaker{display:flex;gap:10px;align-items:flex-start;background:#f1ead9;border-left:3px solid var(--gold);padding:10px 12px;margin:12px 0;font-size:15px}
+.speaker .who{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block}
+.brief p{margin:.5em 0}
+details.ref{border:1px dashed #b9ad94;border-radius:4px;padding:8px 12px;margin:10px 0;background:#fbf7ee}
+details.ref summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.data div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.data .v{font-family:var(--mono);font-size:20px;color:var(--navy)}
+.data .k{font-size:13px;color:var(--muted);line-height:1.3}
+@media (max-width:480px){.data{grid-template-columns:1fr}}
+.task{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.task:first-of-type{border-top:0;margin-top:6px}
+.tnum{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.08em}
+.q{font-weight:600;margin:.2em 0 .6em}
+.pts{font-weight:normal;color:var(--muted);font-size:13px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid #c9bea6;border-radius:4px;padding:11px 12px;margin:6px 0;color:var(--ink);min-height:48px}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid #8b7f66;flex:none;margin-top:1px}
+.opt.sel{border-color:var(--navy);background:#eef2f7}
+.opt.sel .dot{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 0 0 3px #fff}
+.citem{background:#fff;border:1px solid #d6cbb4;border-radius:4px;padding:10px 12px;margin:8px 0}
+.citem .ct{margin-bottom:8px}
+.citem .ct .by{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 10px;border:1px solid #b9ad94;background:#faf6ec;border-radius:4px;color:var(--ink);font-size:14.5px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pool{display:flex;flex-direction:column;gap:6px}
+.pool button{text-align:left;min-height:46px;padding:10px 12px;border:1px solid #b9ad94;background:#fff;border-radius:4px;color:var(--ink)}
+.pool button.used{opacity:.35}
+.seq{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.seq li{display:flex;gap:10px;align-items:center;background:#eef2f7;border:1px solid #9fb0c4;border-radius:4px;padding:8px 10px;margin:5px 0;min-height:44px}
+.seq li::before{counter-increment:s;content:counter(s);font-family:var(--mono);background:var(--navy);color:#fff;border-radius:3px;min-width:26px;text-align:center;padding:2px 0}
+.seq li span{flex:1}
+.seq li button{border:0;background:transparent;color:var(--red);font-size:20px;min-width:36px;min-height:36px}
+.seqempty{font-size:14px;color:var(--muted);padding:6px 0}
+.numrow{display:flex;gap:8px;align-items:center}
+.numrow input{max-width:220px}
+.numrow .u{color:var(--muted)}
+.counter{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
+.counter.ok{color:var(--green)}
+.footer-actions{margin:20px 0 30px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b1210;color:#ffe6e2;border:1px solid #ff8d84;padding:10px 14px;border-radius:6px;z-index:50;max-width:92vw;font-size:14.5px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none}
+.toast.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(15,24,34,.6);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.show{display:flex}
+.modal .box{background:var(--card);border-radius:6px;max-width:440px;width:100%;padding:18px;border-top:4px solid var(--gold)}
+.modal .row{display:flex;gap:8px;margin-top:14px}
+.modal .row .btn{flex:1}
+table.res{width:100%;border-collapse:collapse;font-size:15px}
+table.res td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
+table.res td:last-child{text-align:right;font-family:var(--mono);white-space:nowrap}
+.big{font-family:var(--mono);font-size:40px;color:var(--navy);line-height:1}
+.mark{display:inline-block;border:3px double var(--red);color:var(--red);font-family:var(--mono);padding:6px 14px;transform:rotate(-4deg);font-size:18px;margin:8px 0}
+.rv{font-size:14.5px;border-left:3px solid var(--line);padding:6px 10px;margin:8px 0;background:#fff}
+.rv.ok{border-color:var(--green)}
+.rv.bad{border-color:var(--red)}
+.rv .ans{color:var(--muted)}
+.code{font-family:var(--mono);font-size:26px;letter-spacing:.12em;background:#fff;border:1px dashed var(--navy);display:inline-block;padding:6px 14px;margin:6px 0}
+.sig{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-top:18px;flex-wrap:wrap}
+.sig div{border-top:1px solid #8b7f66;padding-top:4px;min-width:140px}
+a{color:var(--navy)}
+.hidden{display:none}
+.stampline{font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle"></h3><div id="mText"></div><div class="row"><button class="btn ghost" id="mNo">Отмена</button><button class="btn" id="mYes">Да</button></div></div></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="severorechye_zasedanie_v1";
+var SALT="Plyos-47-DSP";
+var EMBLEM='<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#b48a2c" stroke-width="1.5"/><path d="M20 6 L22.6 13.2 L30 13.4 L24.1 17.9 L26.2 25 L20 20.8 L13.8 25 L15.9 17.9 L10 13.4 L17.4 13.2 Z" fill="#b48a2c"/><path d="M7 28 q3.25 -3 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke="#d9c48f" stroke-width="1.6"/><path d="M8.5 32 q2.9 -2.6 5.8 0 t5.8 0 t5.8 0 t5.8 0" fill="none" stroke="#d9c48f" stroke-width="1.3"/></svg>';
+
+/* ---------- утилиты ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36).toUpperCase();}
+function fmt(n,d){d=d==null?1:d;return Number(n).toFixed(d).replace(".",",");}
+function fmtInt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+function parseNum(s){if(s==null)return NaN;s=String(s).replace(/\s| /g,"").replace(",",".");if(s===""||s==="-")return NaN;return Number(s);}
+function round1(x){return Math.round(x*10)/10;}
+function mmss(sec){sec=Math.max(0,Math.ceil(sec));var m=Math.floor(sec/60),s=sec%60;return(m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function now(){return Date.now();}
+function timeStr(t){var d=new Date(t);return d.toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});}
+
+/* ---------- состояние ---------- */
+var S=null;
+function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem(KEY);}catch(e){} history.replaceState(null,"",location.pathname);}
+S=load();
+
+/* ---------- генерация варианта ---------- */
+function build(seed){
+  var R=mulberry(seed);
+  function ri(a,b){return a+Math.floor(R()*(b-a+1));}
+  function sh(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(R()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+  function pick(arr,n){return sh(arr).slice(0,n);}
+  function opts(correct,wrong){var all=sh([correct].concat(wrong));return{opts:all,correct:all.indexOf(correct)};}
+
+  var T=[];
+
+  /* ===== Вопрос 1 ===== */
+  var sectors=[{t:"Обрабатывающие производства",k:"m",v:14.9},{t:"Операции с недвижимым имуществом",k:"r",v:10.5},{t:"Добыча полезных ископаемых",k:"d",v:9.5},{t:"Обеспечение электроэнергией, газом и паром",k:"e",v:2.3}];
+  T.push({id:"1a",st:0,type:"order",pts:3,
+    q:"Медианова раздала министрам карточки с отраслями, но перепутала порядок. Расставьте отрасли Североречья по доле в валовой добавленной стоимости за 2025 год: от наибольшей к наименьшей.",
+    items:sh(sectors).map(function(s){return{t:s.t,k:s.k};}),correct:["m","r","d","e"],
+    note:"Обрабатывающие производства 14,9%, операции с недвижимостью 10,5%, добыча 9,5%, энергетика 2,3% (Росстат, 2025)."});
+
+  var sp=[
+    {t:"Добыча нефти и газа",c:0},{t:"Выращивание пшеницы",c:0},{t:"Рыболовство",c:0},{t:"Лесозаготовка",c:0},
+    {t:"Выпуск металлорежущих станков",c:1},{t:"Выплавка стали",c:1},{t:"Строительство жилых домов",c:1},{t:"Производство лекарств",c:1},
+    {t:"Розничная торговля",c:2},{t:"Банковские услуги",c:2},{t:"Перевозки по железной дороге",c:2},{t:"Разработка программного обеспечения",c:2}];
+  var spSel=sh(pick(sp.filter(function(x){return x.c===0;}),2).concat(pick(sp.filter(function(x){return x.c===1;}),2),pick(sp.filter(function(x){return x.c===2;}),2)));
+  T.push({id:"1b",st:0,type:"classify",ppi:0.5,
+    q:"Министерство учёта министерств просит разложить виды деятельности по секторам экономики.",
+    cats:["Первичный (добыча, сельское хозяйство)","Вторичный (промышленность, строительство)","Третичный (услуги)"],
+    items:spSel});
+
+  var gdp=round1(ri(400,1500)/10), pop=ri(20,90);
+  var pc=gdp/pop*1000;
+  T.push({id:"1c",st:0,type:"num",pts:2,unit:"тыс. руб. на человека",
+    q:"Делегация соседней Южнореченской Республики хвастается: «Наш ВВП "+fmt(gdp)+" трлн руб.». Население республики "+pop+" млн человек. Рассчитайте ВВП на душу населения в тысячах рублей (округлите до целых).",
+    ans:pc,tol:Math.max(1.5,pc*0.01),
+    note:"ВВП ÷ население: "+fmt(gdp)+" трлн ÷ "+pop+" млн = "+fmt(pc,0)+" тыс. руб."});
+
+  var o1=opts("ВВП на душу населения",["ВВП страны в целом","Численность населения","Площадь территории"]);
+  T.push({id:"1d",st:0,type:"mcq",pts:1,
+    q:"Какой показатель лучше всего подходит, чтобы сравнить уровень развития Североречья и маленькой Южнореченской Республики?",
+    opts:o1.opts,correct:o1.correct,note:"Душевой ВВП убирает разницу в размерах стран."});
+
+  var o2=opts("Добыча полезных ископаемых",["Обрабатывающие производства","Сельское хозяйство","Гостиницы и общественное питание"]);
+  T.push({id:"1e",st:0,type:"mcq",pts:1,
+    q:"В какой отрасли добавленная стоимость в 2025 году сократилась?",
+    opts:o2.opts,correct:o2.correct,note:"Добыча −1,7%; обрабатывающие +3,9%, сельское хозяйство +2,3% (Росстат)."});
+
+  /* ===== Вопрос 2 ===== */
+  var cb=[
+    {t:"Выпустить в обращение новую банкноту в 5000 рублей",by:"Министр финансов",c:0},
+    {t:"Срочно дать кредит банку «Заозёрный капитал», которому не дают денег другие банки",by:"Министр промышленности",c:0},
+    {t:"Отозвать лицензию у банка, который не платит вкладчикам",by:"Министр по делам обманутых",c:0},
+    {t:"Продать часть золотовалютных резервов Банка, чтобы поддержать курс рубля",by:"Министр иностранных дел",c:0},
+    {t:"Установить официальный курс юаня к рублю на завтра",by:"Министр торговли",c:0},
+    {t:"Проверить страховую компанию «Надёжная Плотина»",by:"Министр по чрезвычайным ситуациям",c:0},
+    {t:"Запустить платформу цифрового рубля",by:"Министр цифрового развития",c:0},
+    {t:"Повысить ставку НДС до 25%",by:"Министр финансов",c:1,note:"Налоги устанавливают законом, налоговую политику ведут Правительство и парламент."},
+    {t:"Принять федеральный бюджет на следующий год",by:"Председатель Правительства",c:1,note:"Бюджет принимает парламент законом."},
+    {t:"Дать Правительству кредит на покрытие дефицита бюджета",by:"Министр финансов",c:1,note:"Закон о центральном банке это прямо запрещает (в России — ст. 22 закона № 86-ФЗ)."},
+    {t:"Выдать министру ипотеку под 2% годовых",by:"Министр строительства",c:1,note:"Ипотеку выдают коммерческие банки; центральный банк гражданам кредиты не выдаёт."},
+    {t:"Проверить, как Заозёрная область потратила федеральную субсидию",by:"Министр регионального развития",c:1,note:"Это внешний государственный аудит, работа Счётной палаты."},
+    {t:"Заработать в этом году как можно больше прибыли",by:"Министр экономики",c:1,note:"Получение прибыли не является целью центрального банка."}
+  ];
+  var cbSel=sh(pick(cb.filter(function(x){return x.c===0;}),ri(4,5)).concat(pick(cb.filter(function(x){return x.c===1;}),4))).slice(0,8);
+  T.push({id:"2a",st:1,type:"classify",ppi:0.5,
+    q:"Поручения министров Банку Североречья. Отметьте, может ли Банк их выполнить.",
+    cats:["В полномочиях Банка","Не его полномочия"],items:cbSel});
+
+  var o3=opts("Получение прибыли",["Защита и обеспечение устойчивости рубля","Развитие и укрепление банковской системы","Обеспечение стабильности финансового рынка"]);
+  T.push({id:"2b",st:1,type:"mcq",pts:1,q:"Министр экономики настаивает, что одна из целей Банка по закону у него в списке есть. Какой из пунктов целью центрального банка не является?",
+    opts:o3.opts,correct:o3.correct,note:"Ст. 3 закона № 86-ФЗ: получение прибыли не является целью Банка России."});
+
+  var o4=opts("Центральный банк кредитует банки, когда другие источники денег им недоступны",["Центральный банк кредитует граждан, которым отказали все банки","Центральный банк кредитует Правительство, когда в бюджете нет денег","Центральный банк берёт последний кредит у МВФ"]);
+  T.push({id:"2c",st:1,type:"mcq",pts:1,q:"Что значит «кредитор последней инстанции»?",opts:o4.opts,correct:o4.correct,note:"Функция из ст. 4 закона № 86-ФЗ."});
+
+  var o5=opts("Государственная Дума по представлению Президента",["Президент своим указом без участия парламента","Совет Федерации по представлению Правительства","Совет директоров банка из своего состава"]);
+  T.push({id:"2d",st:1,type:"mcq",pts:1,q:"Кто в российском оригинале назначает Председателя центрального банка?",opts:o5.opts,correct:o5.correct,note:"Председатель Банка России назначается Госдумой по представлению Президента на 5 лет."});
+
+  var o6=opts("Деньги, напечатанные под расходы бюджета, разгоняют инфляцию",["Центральный банк беднее Правительства","Правительство не умеет брать кредиты","Так требует МВФ"]);
+  T.push({id:"2e",st:1,type:"mcq",pts:1,q:"Почему центральному банку запрещено кредитовать Правительство на покрытие дефицита?",opts:o6.opts,correct:o6.correct});
+
+  /* ===== Вопрос 3 ===== */
+  var chain=[{t:"Совет директоров повышает ключевую ставку",k:"a"},{t:"Банки повышают ставки по кредитам и вкладам",k:"b"},{t:"Люди и компании меньше занимают и больше сберегают",k:"c"},{t:"Спрос на товары и услуги растёт медленнее",k:"d"},{t:"Рост цен замедляется",k:"e"}];
+  T.push({id:"3a",st:2,type:"order",pts:3,q:"Министр финансов не верит, что ставка влияет на цены. Соберите для него цепочку: как повышение ключевой ставки замедляет инфляцию.",
+    items:sh(chain),correct:["a","b","c","d","e"],note:"Это трансмиссионный механизм денежно-кредитной политики."});
+
+  var kr=ri(10,22), inf=round1(ri(25,130)/10);
+  T.push({id:"3b",st:2,type:"num",pts:2,unit:"процентных пунктов",
+    q:"В Южнореченской Республике ключевая ставка "+kr+"%, годовая инфляция "+fmt(inf)+"%. Примерно чему равна реальная ставка (ставка минус инфляция)? Если она отрицательная, поставьте минус.",
+    ans:kr-inf,tol:0.11,note:kr+" − "+fmt(inf)+" = "+fmt(kr-inf)+" п.п."});
+
+  var pol=[
+    {t:"Вернуть инфляцию к 4% с помощью ключевой ставки",c:0},
+    {t:"Ограничить выдачу рискованных потребительских кредитов",c:0},
+    {t:"Отозвать лицензию у банка-нарушителя",c:0},
+    {t:"Повысить ставку НДС до 22%",c:1},
+    {t:"Профинансировать национальный проект «Станки»",c:1},
+    {t:"Проиндексировать пенсии",c:1},
+    {t:"Заложить в бюджет базовую цену нефти $50 за баррель",c:1}];
+  var polSel=sh(pick(pol.filter(function(x){return x.c===0;}),3).concat(pick(pol.filter(function(x){return x.c===1;}),3)));
+  T.push({id:"3c",st:2,type:"classify",ppi:0.5,q:"Задачи экономической политики на 2026–2027 годы. Чья это зона ответственности?",
+    cats:["Центральный банк","Правительство и парламент"],items:polSel});
+
+  T.push({id:"3d",st:2,type:"decision",pts:2,minLen:200,
+    q:"Голосование Совета директоров. Выберите решение по ключевой ставке и обоснуйте его минимум двумя показателями из справки (не меньше 200 знаков).",
+    opts:["Снизить на 50 б.п., до 13,50%","Снизить на 25 б.п., до 13,75%","Сохранить 14,00%","Повысить на 25 б.п., до 14,25%","Повысить на 50 б.п., до 14,50%"],
+    kw:["инфляц","цел","4%","ожидан","ввп","рост эконом","безработ","бензин","услуг","ндс","кредит","спрос","прогноз","7,1","7,08","5–6","6–7"]});
+
+  /* ===== Вопрос 4 ===== */
+  var tax=[
+    {t:"НДС",c:0},{t:"НДПИ на нефть и газ",c:0},
+    {t:"Налог на имущество организаций",c:1},{t:"Транспортный налог",c:1},{t:"НДФЛ (основная часть)",c:1},{t:"Налог на прибыль организаций (большая часть ставки)",c:1},
+    {t:"Земельный налог",c:2},{t:"Налог на имущество физических лиц",c:2}];
+  var taxSel=sh(pick(tax.filter(function(x){return x.c===0;}),2).concat(pick(tax.filter(function(x){return x.c===1;}),2),tax.filter(function(x){return x.c===2;})));
+  T.push({id:"4a",st:3,type:"classify",ppi:0.5,q:"Министр финансов перепутал, куда зачисляются налоги. В какой бюджет идёт налог (или его основная часть)?",
+    cats:["Федеральный","Бюджет субъекта","Местный"],items:taxSel,
+    note:"Распределение по Бюджетному кодексу РФ."});
+
+  var tr=sh([{t:"Средства без указания цели, чтобы выровнять бюджетную обеспеченность бедного региона",c:0},{t:"Средства на софинансирование расходов при условии, что регион вкладывает и свои деньги",c:1},{t:"Средства на исполнение полномочий, которые вышестоящий уровень передал региону или муниципалитету",c:2}]);
+  T.push({id:"4b",st:3,type:"classify",ppi:1,q:"Межбюджетные трансферты. Подберите название к описанию.",cats:["Дотация","Субсидия","Субвенция"],items:tr});
+
+  var inc=ri(180,260), exp=inc+ri(8,30);
+  var loan=ri(10,30), mark=[1.5,2,2.5,3][ri(0,3)], rate=14+mark, interest=loan*rate/100;
+  T.push({id:"4c",st:3,type:"num",pts:1,unit:"млрд руб.",
+    q:"Бюджет Заозёрной области на год: доходы "+inc+" млрд руб., расходы "+exp+" млрд руб. Каков дефицит бюджета?",
+    ans:exp-inc,tol:0.01,note:exp+" − "+inc+" = "+(exp-inc)+" млрд руб."});
+  T.push({id:"4d",st:3,type:"num",pts:1.5,unit:"млрд руб.",
+    q:"Часть дефицита губернатор Тратов закрывает банковским кредитом "+loan+" млрд руб. Банк берёт ключевую ставку 14% плюс "+fmt(mark)+" п.п. Сколько область заплатит процентов за год? (округлите до десятых)",
+    ans:interest,tol:0.06,note:loan+" × "+fmt(rate)+"% = "+fmt(interest,2)+" млрд руб. Чем выше ключевая ставка, тем дороже регионам занимать."});
+
+  var o7=opts("Нецелевое использование бюджетных средств",["Профицит бюджета","Дотация на выравнивание","Денежная эмиссия"]);
+  T.push({id:"4e",st:3,type:"mcq",pts:1,q:"Счётная палата обнаружила: федеральную субсидию на ремонт школ Заозёрная область потратила на фонтан у здания администрации. Как это квалифицировать?",
+    opts:o7.opts,correct:o7.correct});
+
+  var sp2=[
+    {t:"Счётная палата — постоянно действующий высший орган внешнего государственного аудита (контроля)",c:0},
+    {t:"Счётная палата подотчётна парламенту (в России — Федеральному Собранию)",c:0},
+    {t:"Председателя Счётной палаты в России назначает Государственная Дума по представлению Президента",c:0},
+    {t:"В субъектах и муниципалитетах внешний финансовый контроль ведут свои контрольно-счётные органы",c:0},
+    {t:"Счётная палата принимает федеральный бюджет",c:1,note:"Бюджет принимает Госдума, одобряет Совет Федерации, подписывает Президент."},
+    {t:"Счётная палата сама назначает чиновникам уголовное наказание",c:1,note:"Она передаёт материалы в правоохранительные органы."},
+    {t:"Счётная палата — подразделение центрального банка",c:1},
+    {t:"Счётная палата подчиняется Правительству",c:1,note:"Она контролирует в том числе Правительство и подотчётна парламенту."}];
+  var nT=ri(2,3);
+  var sp2Sel=sh(pick(sp2.filter(function(x){return x.c===0;}),nT).concat(pick(sp2.filter(function(x){return x.c===1;}),5-nT)));
+  T.push({id:"4f",st:3,type:"classify",ppi:0.5,q:"Председатель Счётной палаты П. П. Пересчитов зачитывает положения о палате. Где он ошибся?",cats:["Верно","Неверно"],items:sp2Sel});
+
+  /* ===== Вопрос 5 ===== */
+  var org=sh([{t:"Банк Североречья",c:0},{t:"Счётная палата Североречья",c:1},{t:"Федеральная служба статистики Североречья",c:2},{t:"Контрольно-счётная палата Заозёрной области",c:3}]);
+  T.push({id:"5a",st:4,type:"classify",ppi:0.5,q:"Найдите российский оригинал каждого органа.",
+    cats:["Банк России","Счётная палата РФ","Росстат","Контрольно-счётный орган субъекта РФ"],items:org});
+
+  var ru=[
+    {t:"Ключевая ставка Банка России после заседания 23 октября 2026 года — 14%",c:0},
+    {t:"Закон о Банке России (№ 86-ФЗ) принят в 2002 году",c:0},
+    {t:"Цель Банка России по инфляции — 4%",c:0},
+    {t:"Закон о Счётной палате РФ (№ 41-ФЗ) принят в 2013 году",c:0},
+    {t:"Бюджетная система России состоит из трёх уровней",c:0},
+    {t:"Банк России подчиняется Правительству РФ",c:1,note:"По Конституции (ст. 75) Банк России защищает устойчивость рубля независимо от других органов власти."},
+    {t:"С 2026 года основная ставка НДС в России — 25%",c:1,note:"С 2026 года — 22%."},
+    {t:"В 2025 году добыча полезных ископаемых была крупнейшей отраслью в ВВП России",c:1,note:"Крупнейшая — обрабатывающие производства (14,9% против 9,5%)."},
+    {t:"Председателя Банка России назначает Президент своим указом",c:1,note:"Назначает Государственная Дума по представлению Президента."}];
+  var nT2=ri(3,4);
+  var ruSel=sh(pick(ru.filter(function(x){return x.c===0;}),nT2).concat(pick(ru.filter(function(x){return x.c===1;}),6-nT2)));
+  T.push({id:"5b",st:4,type:"classify",ppi:0.5,q:"Проверка по российскому оригиналу: верно или нет?",cats:["Верно","Неверно"],items:ruSel});
+
+  return T;
+}
+
+/* ---------- этапы ---------- */
+var STAGES=[
+ {n:1,min:7,title:"О состоянии национальной экономики",who:"Докладчик: руководитель Федеральной службы статистики Г. Ф. Медианова",
+  brief:'<p><b>Национальная экономика</b> — хозяйство страны: предприятия, отрасли, домохозяйства, государство и связи между ними. <b>Уровень развития</b> сравнивают по ВВП на душу населения, производительности труда, доле обрабатывающих и высокотехнологичных отраслей, по уровню и качеству жизни. <b>Структуру экономики</b> описывают долями отраслей в валовой добавленной стоимости, а также долями потребления, накопления и чистого экспорта в использовании ВВП.</p>'+
+   '<details class="ref" open><summary>Справка Службы статистики (данные Росстата по России за 2025 год)</summary>'+
+   '<div class="data"><div><div class="v">214,3 трлн ₽</div><div class="k">ВВП в текущих ценах</div></div><div><div class="v">+1,0%</div><div class="k">рост ВВП к 2024 году</div></div>'+
+   '<div><div class="v">71,1%</div><div class="k">доля расходов на конечное потребление в ВВП (в 2024 г. 68,7%)</div></div><div><div class="v">+3,9%</div><div class="k">обрабатывающие производства: станки и транспорт, металлоизделия, лекарства, электроника</div></div>'+
+   '<div><div class="v">−1,7%</div><div class="k">добыча полезных ископаемых</div></div><div><div class="v">−1,1%</div><div class="k">оптовая и розничная торговля</div></div></div></details>',
+  speech:{who:"Министр промышленности Т. Болтова",t:"Прошу внести в протокол, что станки у нас растут быстрее нефти. И что я об этом говорила ещё в прошлом квартале."}},
+ {n:2,min:8,title:"О полномочиях Банка Североречья",who:"Докладчик: Председатель Банка Североречья И. М. Ставкина",
+  brief:'<p>Центральный банк — <b>особый банк</b>. Он не ищет прибыль и не обслуживает граждан и обычные компании. Его клиенты — банки и государство. Он один выпускает наличные деньги, кредитует банки как <b>кредитор последней инстанции</b>, выдаёт и отзывает лицензии, надзирает за финансовым рынком, управляет золотовалютными резервами, ведёт валютный контроль и устанавливает официальные курсы валют.</p>'+
+   '<details class="ref" open><summary>Российский оригинал: закон о Банке России</summary>'+
+   '<p>Федеральный закон от 10.07.2002 № 86-ФЗ «О Центральном банке Российской Федерации (Банке России)». Цели (ст. 3): защита и обеспечение устойчивости рубля; развитие и укрепление банковской системы; обеспечение стабильности и развитие национальной платёжной системы; развитие финансового рынка; обеспечение его стабильности. Получение прибыли целью не является.</p>'+
+   '<p>По Конституции (ст. 75) устойчивость рубля Банк России обеспечивает независимо от других органов власти. Председателя назначает Государственная Дума по представлению Президента на 5 лет. Решения по ключевой ставке принимает Совет директоров. Цель по инфляции — 4%.</p></details>',
+  speech:{who:"Председатель Банка И. М. Ставкина",t:"За неделю до заседания министры прислали в Банк четырнадцать поручений. Прошу советника по экономике определить, какие из них вообще можно выполнить."}},
+ {n:3,min:12,title:"О ключевой ставке и задачах экономической политики",who:"Закрытая часть: Совет директоров Банка Североречья",
+  brief:'<p><b>Ключевая ставка</b> — процент, под который центральный банк на неделю даёт деньги банкам и принимает у них депозиты. От неё зависят ставки по кредитам и вкладам во всей экономике. Центральный банк ведёт <b>денежно-кредитную политику</b>: инфляция, ставка, устойчивость финансовой системы. Правительство и парламент ведут <b>бюджетную, налоговую и структурную политику</b>.</p>'+
+   '<details class="ref" open><summary>Материалы к голосованию (реальные данные России на ноябрь 2026 года)</summary>'+
+   '<div class="data"><div><div class="v">14,00%</div><div class="k">ключевая ставка: снижена до 14% 24 июля, сохранена 11 сентября и 23 октября</div></div>'+
+   '<div><div class="v">≈7,1%</div><div class="k">годовая инфляция (оценка Минэкономразвития на 16 ноября — 7,08%)</div></div>'+
+   '<div><div class="v">4%</div><div class="k">цель по инфляции</div></div><div><div class="v">6–7%</div><div class="k">прогноз Банка России по инфляции на конец 2026 года</div></div>'+
+   '<div><div class="v">5–6%</div><div class="k">устойчивый рост цен в пересчёте на год (оценка Банка России, 23 октября)</div></div>'+
+   '<div><div class="v">+14,4% / +11,1%</div><div class="k">бензин / услуги за год (на 16 ноября)</div></div>'+
+   '<div><div class="v">+1,0%</div><div class="k">рост ВВП в III квартале к прошлому году; за 9 месяцев +0,8%</div></div>'+
+   '<div><div class="v">2,2%</div><div class="k">безработица (сентябрь), около исторического минимума</div></div></div>'+
+   '<p><b>Задачи экономической политики России:</b> вернуть инфляцию к 4% (Банк России ожидает этого в 2027 году); национальные цели развития до 2030 года и на перспективу до 2036 года (Указ Президента от 07.05.2024 № 309): технологическое лидерство, устойчивая и динамичная экономика, цифровая трансформация и другие. По проекту бюджета на 2027–2029 годы (внесён в Госдуму 30.09.2026): расходы 2027 года 48,8 трлн руб., доходы 43,3 трлн, дефицит 5,5 трлн; базовая цена нефти $50 за баррель; нулевой первичный структурный дефицит к 2029 году; 6,4 трлн руб. на нацпроекты технологического лидерства и инфраструктуру. С 2026 года ставка НДС — 22%.</p></details>'+
+   '<p class="small">Настоящий Совет директоров Банка России соберётся 18 декабря 2026 года. Своё решение вы сможете сравнить с его решением.</p>',
+  speech:{who:"Министр финансов Г. С. Копейкин-Рублёв",t:"Предлагаю снизить ставку хотя бы до приличных значений. Председатель Банка напоминает, что голосует Совет директоров, а не министр финансов. Чай подадут после голосования."}},
+ {n:4,min:9,title:"О бюджетах Заозёрной области и проверке Счётной палаты",who:"Докладчик: Председатель Счётной палаты П. П. Пересчитов",
+  brief:'<p><b>Бюджетная система</b> Североречья, как и российская (Бюджетный кодекс РФ, ст. 10), имеет три уровня: федеральный бюджет и бюджеты государственных внебюджетных фондов; бюджеты субъектов и территориальных фондов ОМС; местные бюджеты. Бюджет субъекта утверждает его законодательное собрание законом, местный — представительный орган муниципалитета решением. Деньги между уровнями передают через <b>межбюджетные трансферты</b>.</p>'+
+   '<details class="ref" open><summary>Российский оригинал: Счётная палата РФ</summary>'+
+   '<p>Федеральный закон от 05.04.2013 № 41-ФЗ «О Счётной палате Российской Федерации». Счётная палата — постоянно действующий высший орган внешнего государственного аудита (контроля), подотчётный Федеральному Собранию. Председателя назначает Государственная Дума по представлению Президента; с 2022 года палату возглавляет Борис Ковальчук. В 2025 году палата завершила 293 мероприятия. Нарушения она фиксирует в отчётах, направляет представления и предписания, материалы о возможных преступлениях передаёт в правоохранительные органы. В субъектах и муниципалитетах работают свои контрольно-счётные органы.</p></details>',
+  speech:{who:"Губернатор Заозёрной области В. С. Тратов (письмом, на заседание не явился)",t:"Все средства потрачены правильно. Особенно те, что на фонтан."}},
+ {n:5,min:4,title:"Сверка с оригиналом",who:"Секретарь заседания",
+  brief:'<p>Североречья не существует. Все цифры и правила, с которыми вы работали, взяты из России. Сопоставьте органы двух стран и проверьте, что вы помните о российском оригинале.</p>',
+  speech:{who:"Секретарь заседания",t:"Протокол будет подписан после этого вопроса. Возражения против протокола принимаются в письменном виде в течение трёх рабочих лет."}}
+];
+
+/* ---------- античит ---------- */
+var away=false;
+function inProgress(){return S&&S.started&&!S.finished;}
+function goAway(){if(!inProgress()||away)return;away=true;S.leaves++;S.awayStart=now();save();}
+function comeBack(){if(!away)return;away=false;if(S.awayStart){S.awayMs+=now()-S.awayStart;S.awayStart=null;}save();
+  toast("Отлучка из зала записана в протокол. Всего отлучек: "+S.leaves);renderTop();checkTimer();}
+document.addEventListener("visibilitychange",function(){if(document.hidden)goAway();else comeBack();});
+window.addEventListener("blur",goAway);window.addEventListener("focus",comeBack);
+window.addEventListener("pagehide",goAway);
+function blockCopy(e){e.preventDefault();toast("Копирование протокола запрещено регламентом.");}
+["copy","cut"].forEach(function(ev){document.addEventListener(ev,blockCopy);});
+function blockPaste(e){e.preventDefault();if(inProgress()){S.pastes++;save();}toast("Вставка текста запрещена регламентом. Попытка записана.");}
+document.addEventListener("paste",blockPaste);
+document.addEventListener("drop",function(e){e.preventDefault();});
+document.addEventListener("dragstart",function(e){e.preventDefault();});
+document.addEventListener("beforeinput",function(e){if(e.inputType==="insertFromPaste"||e.inputType==="insertFromDrop"||e.inputType==="insertFromPasteAsQuotation"){blockPaste(e);}});
+document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==="c"||k==="v"||k==="x"||k==="a"||k==="с"||k==="м"||k==="ч"||k==="ф"||k==="p"||k==="з"||k==="s"||k==="ы"||k==="u"||k==="г")){if(k==="v"||k==="м")blockPaste(e);else{e.preventDefault();}}});
+
+var tt;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show");},3200);}
+function confirmBox(title,html,yes,cb){var m=document.getElementById("modal");document.getElementById("mTitle").textContent=title;document.getElementById("mText").innerHTML=html;
+  var y=document.getElementById("mYes"),n=document.getElementById("mNo");y.textContent=yes||"Да";m.classList.add("show");
+  y.onclick=function(){m.classList.remove("show");cb();};n.onclick=function(){m.classList.remove("show");};}
+
+/* ---------- подсчёт ---------- */
+function maxPts(t){if(t.type==="classify")return t.ppi*t.items.length;return t.pts;}
+function kwCount(t,txt){var s=(txt||"").toLowerCase(),c=0;t.kw.forEach(function(k){if(s.indexOf(k)>=0)c++;});return c;}
+function score(t){var a=S.ans[t.id];
+  if(t.type==="mcq")return a===t.correct?t.pts:0;
+  if(t.type==="num"){var x=parseNum(a);return(!isNaN(x)&&Math.abs(x-t.ans)<=t.tol)?t.pts:0;}
+  if(t.type==="classify"){var s=0;t.items.forEach(function(it,i){if(a&&a[i]===it.c)s+=t.ppi;});return s;}
+  if(t.type==="order"){if(!a||!a.length)return 0;var ok=0;t.correct.forEach(function(k,i){if(a[i]===k)ok++;});return Math.round(t.pts*ok/t.correct.length*10)/10;}
+  if(t.type==="decision"){if(!a||a.opt==null)return 0;var txt=(a.text||"").trim();if(txt.length<t.minLen)return 0;return kwCount(t,txt)>=2?t.pts:t.pts/2;}
+  return 0;}
+function stageTasks(i){return S.tasks.filter(function(t){return t.st===i;});}
+function stageScore(i){return stageTasks(i).reduce(function(s,t){return s+score(t);},0);}
+function stageMax(i){return stageTasks(i).reduce(function(s,t){return s+maxPts(t);},0);}
+function total(){var s=0;for(var i=0;i<STAGES.length;i++)s+=stageScore(i);return Math.round(s*10)/10;}
+function totalMax(){var s=0;for(var i=0;i<STAGES.length;i++)s+=stageMax(i);return s;}
+function mark(p){return p>=85?"5 (отлично)":p>=70?"4 (хорошо)":p>=50?"3 (удовлетворительно)":"2 (неудовлетворительно)";}
+function codeFor(name,group,sc,leaves){return hash([name.trim().toLowerCase().replace(/\s+/g," "),group.trim().toLowerCase(),fmt(sc),String(leaves),SALT].join("|")).slice(-6);}
+
+/* ---------- отрисовка ---------- */
+var app=document.getElementById("app");
+function render(){
+  if(/[?&]check=1/.test(location.search))return renderCheck();
+  if(!S||!S.started)return renderStart();
+  if(S.finished)return renderResult();
+  renderStage();
+}
+
+function renderStart(){
+  app.innerHTML='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Северореченская Федерация</b>Аппарат Правительства</div></div></header>'+
+  '<div class="wrap"><div class="doc hero"><div class="grif">ДСП</div>'+EMBLEM.replace('class="emblem"','class="emblem" style="width:76px;height:76px"')+
+  '<div class="kicker" style="margin-top:8px">Протокол № 47/ДСП · '+new Date().toLocaleDateString("ru-RU")+'</div>'+
+  '<h1>Заседание Правительства Северореченской Федерации</h1>'+
+  '<p class="small">Повестка: состояние национальной экономики, Центральный банк, бюджеты субъектов и муниципалитетов, Счётная палата</p></div>'+
+  '<div class="doc"><p class="lead">Северореченская Федерация устроена почти так же, как Россия: федерация с субъектами и муниципалитетами, свой центральный банк, своя Счётная палата. Все цифры на заседании взяты из реальной статистики России за 2025–2026 годы.</p>'+
+  '<p>Вы назначены временно исполняющим обязанности советника Правительства по экономике. В повестке пять вопросов, на каждый отведено своё время, всего около 40 минут.</p>'+
+  '<h3>Регламент заседания</h3><ol class="rules">'+
+  '<li>Копировать и вставлять текст нельзя.</li>'+
+  '<li>Каждый уход со страницы (в другое приложение, вкладку, к ИИ) записывается в протокол как отлучка из зала.</li>'+
+  '<li>Когда время вопроса истекает, он закрывается с теми ответами, которые уже даны. Вернуться к закрытому вопросу нельзя.</li>'+
+  '<li>У каждого участника свой вариант заданий и цифр.</li>'+
+  '<li>Перезагрузка страницы не останавливает таймер.</li>'+
+  '<li>В конце вы получите протокол с баллами и кодом. Покажите его преподавателю.</li>'+
+  '<li>Чай подаётся после голосования по ключевой ставке.</li></ol></div>'+
+  '<div class="doc"><h3>Пропуск в зал заседаний</h3>'+
+  '<label class="f" for="fio">Фамилия и имя</label><input type="text" id="fio" autocomplete="name" placeholder="Иванов Иван">'+
+  '<label class="f" for="grp">Группа</label><input type="text" id="grp" list="grps" autocomplete="off" placeholder="Например, Э-116">'+
+  '<datalist id="grps"><option>Э-116</option><option>Д-116</option><option>Д-136</option><option>ПХ-126</option><option>А-116</option><option>ТПСЛ-116</option><option>ТПСЛ-126</option><option>ТПСВ-215</option><option>Э-215</option></datalist>'+
+  '<label class="check"><input type="checkbox" id="oath"><span>Обязуюсь соблюдать регламент и не выносить материалы заседания из зала.</span></label>'+
+  '<button class="btn full" id="go">Войти в зал заседаний</button></div>'+
+  '<p class="small" style="text-align:center;margin-bottom:30px"><a href="?check=1">Проверка кода протокола (для преподавателя)</a></p></div>';
+  document.getElementById("go").onclick=function(){
+    var n=document.getElementById("fio").value.trim().replace(/\s+/g," "),g=document.getElementById("grp").value.trim();
+    if(n.split(" ").length<2){toast("Укажите фамилию и имя.");return;}
+    if(!g){toast("Укажите группу.");return;}
+    if(!document.getElementById("oath").checked){toast("Без подписи обязательства в зал не пускают.");return;}
+    var seed=(Math.random()*4294967296)>>>0;
+    S={name:n,group:g,seed:seed,started:now(),stage:0,stageStart:[now()],stageEnd:[],auto:[],ans:{},leaves:0,pastes:0,awayMs:0,awayStart:null,finished:null,tasks:build(seed)};
+    save();window.scrollTo(0,0);render();
+  };
+}
+
+function renderTop(){
+  var h=document.getElementById("hdrmeta");if(!h||!S)return;
+  h.innerHTML='<span>Вопрос <b>'+(S.stage+1)+'</b> из '+STAGES.length+'</span><span>Отлучки из зала: <b>'+S.leaves+'</b></span><span>Попытки вставки: <b>'+S.pastes+'</b></span>';
+}
+
+function renderStage(){
+  var st=STAGES[S.stage],i=S.stage;
+  var html='<header class="top"><div class="wrap"><div class="topbar">'+EMBLEM+'<div class="title"><b>Вопрос '+st.n+' повестки</b>'+esc(st.title)+'</div><div class="timer" id="timer">--:--</div></div>'+
+  '<div class="meta" id="hdrmeta"></div><div class="progress"><i id="prog"></i></div></div></header><div class="wrap">';
+  html+='<div class="doc brief"><div class="kicker">'+esc(st.who)+'</div><h2>'+esc(st.title)+'</h2>'+st.brief+
+    '<div class="speaker"><div><span class="who">'+esc(st.speech.who)+'</span>'+esc(st.speech.t)+'</div></div></div>';
+  html+='<div class="doc"><div class="kicker">Задания · регламент '+st.min+' мин · до '+fmt(stageMax(i))+' баллов</div>';
+  stageTasks(i).forEach(function(t,j){html+='<div class="task" id="t_'+t.id+'"></div>';});
+  html+='</div><div class="footer-actions"><button class="btn full" id="fin">'+(i<STAGES.length-1?"Закрыть вопрос и перейти к следующему":"Закрыть заседание и подписать протокол")+'</button></div></div>';
+  app.innerHTML=html;
+  stageTasks(i).forEach(function(t,j){renderTask(t,j+1);});
+  renderTop();
+  document.getElementById("fin").onclick=function(){
+    var un=stageTasks(i).filter(function(t){return!answered(t);}).length;
+    confirmBox("Закрыть вопрос "+st.n+"?",(un?'<p>Без ответа: <b>'+un+'</b> '+(un===1?"задание":"задания")+'.</p>':'')+'<p>Вернуться к этому вопросу будет нельзя.</p>',"Закрыть вопрос",function(){finishStage(false);});
+  };
+  checkTimer();
+}
+
+function answered(t){var a=S.ans[t.id];
+  if(t.type==="classify")return a&&t.items.every(function(_,i){return a[i]!=null;});
+  if(t.type==="order")return a&&a.length===t.items.length;
+  if(t.type==="num")return a!=null&&String(a).trim()!=="";
+  if(t.type==="decision")return a&&a.opt!=null&&(a.text||"").trim().length>=t.minLen;
+  return a!=null;}
+
+function setAns(id,v){S.ans[id]=v;save();}
+
+function renderTask(t,num){
+  var box=document.getElementById("t_"+t.id);if(!box)return;
+  var a=S.ans[t.id];
+  var h='<div class="tnum">ЗАДАНИЕ '+STAGES[t.st].n+'.'+num+'</div><div class="q">'+esc(t.q)+' <span class="pts">('+fmt(maxPts(t))+' б.)</span></div>';
+  if(t.type==="mcq"){
+    t.opts.forEach(function(o,i){h+='<button class="opt'+(a===i?" sel":"")+'" data-i="'+i+'"><span class="dot"></span><span>'+esc(o)+'</span></button>';});
+    box.innerHTML=h;
+    box.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){setAns(t.id,Number(b.dataset.i));renderTask(t,num);};});
+  } else if(t.type==="classify"){
+    a=a||[];
+    t.items.forEach(function(it,i){
+      h+='<div class="citem"><div class="ct">'+(it.by?'<span class="by">'+esc(it.by)+'</span>':'')+esc(it.t)+'</div><div class="seg">';
+      t.cats.forEach(function(c,ci){h+='<button class="'+(a[i]===ci?"on":"")+'" data-i="'+i+'" data-c="'+ci+'">'+esc(c)+'</button>';});
+      h+='</div></div>';});
+    box.innerHTML=h;
+    box.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){var cur=(S.ans[t.id]||[]).slice();cur[Number(b.dataset.i)]=Number(b.dataset.c);setAns(t.id,cur);renderTask(t,num);};});
+  } else if(t.type==="order"){
+    a=a||[];
+    h+='<div class="small">Нажимайте на пункты по порядку. Ошибочный пункт уберите крестиком.</div><ol class="seq">';
+    if(!a.length)h+='<div class="seqempty">Порядок пока не задан.</div>';
+    a.forEach(function(k,i){var it=t.items.filter(function(x){return x.k===k;})[0];h+='<li><span>'+esc(it.t)+'</span><button aria-label="Убрать" data-k="'+k+'">×</button></li>';});
+    h+='</ol><div class="pool">';
+    t.items.forEach(function(it){var used=a.indexOf(it.k)>=0;h+='<button class="'+(used?"used":"")+'" data-k="'+it.k+'"'+(used?" disabled":"")+'>'+esc(it.t)+'</button>';});
+    h+='</div>';
+    box.innerHTML=h;
+    box.querySelectorAll(".pool button").forEach(function(b){b.onclick=function(){var cur=(S.ans[t.id]||[]).slice();if(cur.indexOf(b.dataset.k)<0)cur.push(b.dataset.k);setAns(t.id,cur);renderTask(t,num);};});
+    box.querySelectorAll(".seq li button").forEach(function(b){b.onclick=function(){var cur=(S.ans[t.id]||[]).filter(function(k){return k!==b.dataset.k;});setAns(t.id,cur);renderTask(t,num);};});
+  } else if(t.type==="num"){
+    h+='<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="n_'+t.id+'" value="'+esc(a==null?"":a)+'" placeholder="Ответ"><span class="u">'+esc(t.unit)+'</span></div>';
+    box.innerHTML=h;
+    var inp=document.getElementById("n_"+t.id);
+    inp.oninput=function(){inp.value=inp.value.replace(/[^0-9,.\-−]/g,"").replace("−","-");setAns(t.id,inp.value);};
+  } else if(t.type==="decision"){
+    a=a||{opt:null,text:""};
+    t.opts.forEach(function(o,i){h+='<button class="opt'+(a.opt===i?" sel":"")+'" data-i="'+i+'"><span class="dot"></span><span>'+esc(o)+'</span></button>';});
+    h+='<label class="f" for="d_'+t.id+'">Обоснование решения</label><textarea id="d_'+t.id+'" placeholder="Я голосую за… потому что…" autocomplete="off" autocorrect="on" spellcheck="true">'+esc(a.text||"")+'</textarea><div class="counter" id="dc_'+t.id+'"></div>';
+    box.innerHTML=h;
+    var ta=document.getElementById("d_"+t.id),cnt=document.getElementById("dc_"+t.id);
+    function upd(){var l=ta.value.trim().length;cnt.textContent=l+" / "+t.minLen+" знаков";cnt.className="counter"+(l>=t.minLen?" ok":"");}
+    upd();
+    ta.oninput=function(){var cur=S.ans[t.id]||{opt:null,text:""};cur.text=ta.value;setAns(t.id,cur);upd();};
+    box.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var cur=S.ans[t.id]||{opt:null,text:""};cur.opt=Number(b.dataset.i);cur.text=ta.value;setAns(t.id,cur);
+      box.querySelectorAll(".opt").forEach(function(x){x.classList.toggle("sel",x===b);});};});
+  }
+}
+
+function finishStage(auto){
+  if(!inProgress())return;
+  var i=S.stage;S.stageEnd[i]=now();S.auto[i]=!!auto;
+  if(i<STAGES.length-1){S.stage=i+1;S.stageStart[i+1]=now();save();window.scrollTo(0,0);render();if(auto)toast("Время вопроса "+(i+1)+" истекло. Вопрос закрыт.");}
+  else{S.finished=now();save();window.scrollTo(0,0);render();}
+}
+
+function remaining(){var st=STAGES[S.stage];return st.min*60-(now()-S.stageStart[S.stage])/1000;}
+function checkTimer(){
+  if(!inProgress())return;
+  var guard=0;
+  while(inProgress()&&remaining()<=0&&guard<10){ // догоняем этапы, если страница была закрыта
+    var i=S.stage;var endAt=S.stageStart[i]+STAGES[i].min*60000;S.stageEnd[i]=endAt;S.auto[i]=true;
+    if(i<STAGES.length-1){S.stage=i+1;S.stageStart[i+1]=endAt;}else{S.finished=endAt;}
+    save();guard++;
+  }
+  if(guard){window.scrollTo(0,0);render();toast("Время вопроса истекло, он закрыт с данными ответами.");return;}
+  var el=document.getElementById("timer");if(!el)return;
+  var r=remaining();el.textContent=mmss(r);el.className="timer"+(r<=30?" crit":r<=90?" warn":"");
+  var p=document.getElementById("prog");if(p)p.style.width=Math.min(100,100*(1-r/(STAGES[S.stage].min*60)))+"%";
+}
+setInterval(function(){if(!away)checkTimer();},1000);
+
+function renderResult(){
+  var sc=total(),mx=totalMax(),p=Math.round(sc/mx*100);
+  var code=codeFor(S.name,S.group,sc,S.leaves);
+  var dec=S.tasks.filter(function(t){return t.type==="decision";})[0],da=S.ans[dec.id]||{};
+  var h='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Протокол № 47/ДСП</b>Заседание закрыто</div></div></header><div class="wrap">';
+  h+='<div class="doc hero"><div class="grif">ДСП</div><div class="kicker">Выписка из протокола заседания Правительства</div><h2>'+esc(S.name)+'</h2><div class="small">'+esc(S.group)+' · временно исполняющий обязанности советника по экономике</div>'+
+    '<div style="margin:16px 0 4px" class="big">'+fmt(sc)+' / '+fmt(mx,0)+'</div><div class="small">баллов, '+p+'%</div><div class="mark">Оценка: '+mark(p)+'</div>'+
+    '<div class="small">Код протокола</div><div class="code">'+code+'</div></div>';
+  h+='<div class="doc"><h3>Сведения о заседании</h3><table class="res">'+
+    '<tr><td>Начало</td><td>'+timeStr(S.started)+'</td></tr><tr><td>Окончание</td><td>'+timeStr(S.finished)+'</td></tr>'+
+    '<tr><td>Длительность</td><td>'+mmss((S.finished-S.started)/1000)+'</td></tr>'+
+    '<tr><td>Отлучки из зала (уходы со страницы)</td><td>'+S.leaves+'</td></tr><tr><td>Время вне зала</td><td>'+mmss(S.awayMs/1000)+'</td></tr>'+
+    '<tr><td>Попытки вставить текст</td><td>'+S.pastes+'</td></tr></table></div>';
+  h+='<div class="doc"><h3>Баллы по вопросам повестки</h3><table class="res">';
+  STAGES.forEach(function(st,i){h+='<tr><td>'+st.n+'. '+esc(st.title)+(S.auto[i]?' <span class="small">(закрыт по таймеру)</span>':'')+'</td><td>'+fmt(stageScore(i))+' / '+fmt(stageMax(i))+'</td></tr>';});
+  h+='</table></div>';
+  h+='<div class="doc"><h3>Голосование по ключевой ставке</h3><p><b>'+(da.opt!=null?esc(dec.opts[da.opt]):"Не голосовал")+'</b></p><div class="rv">'+esc(da.text||"Обоснование не представлено.")+'</div>'+
+    '<p class="small">Балл за обоснование выставлен автоматически по объёму и упоминанию показателей из справки. Окончательно его оценивает преподаватель. Решение настоящего Совета директоров Банка России будет объявлено 18 декабря 2026 года.</p></div>';
+  h+='<div class="doc"><h3>Разбор заданий</h3>';
+  S.tasks.forEach(function(t){h+=review(t);});
+  h+='<div class="sig"><div>Секретарь заседания</div><div>Председатель Правительства<br>А. И. Полумесяцев</div></div></div>';
+  h+='<p class="small" style="text-align:center;margin:10px 0 30px">Северореченская Федерация, Тихий Плёс, Министерство учёта министерств, Заозёрная область и все министры вымышлены. Данные взяты у Росстата, Банка России, Минэкономразвития и Счётной палаты РФ.</p></div>';
+  app.innerHTML=h;
+}
+
+function review(t){
+  var a=S.ans[t.id],sc=score(t),mx=maxPts(t),cls=sc>=mx-1e-9?"ok":"bad",h='<div class="rv '+cls+'"><b>'+t.id.replace(/^(\d)/,"$1.")+'</b> '+esc(t.q)+' <b>'+fmt(sc)+'/'+fmt(mx)+'</b>';
+  if(t.type==="mcq")h+='<div class="ans">Ваш ответ: '+(a!=null?esc(t.opts[a]):"—")+'. Верно: '+esc(t.opts[t.correct])+'.'+(t.note?" "+esc(t.note):"")+'</div>';
+  else if(t.type==="num")h+='<div class="ans">Ваш ответ: '+(a?esc(a):"—")+'. Верно: '+esc(t.note||fmt(t.ans))+'</div>';
+  else if(t.type==="order")h+='<div class="ans">Верный порядок: '+t.correct.map(function(k){return esc(t.items.filter(function(x){return x.k===k;})[0].t);}).join(" → ")+'.'+(t.note?" "+esc(t.note):"")+'</div>';
+  else if(t.type==="classify"){h+='<div class="ans">';t.items.forEach(function(it,i){var ok=a&&a[i]===it.c;h+=(ok?"✓ ":"✗ ")+esc(it.t)+": "+esc(t.cats[it.c])+(it.note&&!ok?" ("+esc(it.note)+")":"")+"<br>";});h+=(t.note?esc(t.note):"")+'</div>';}
+  else if(t.type==="decision")h+='<div class="ans">Длина обоснования: '+((a&&a.text)||"").trim().length+' знаков, упомянуто показателей: '+kwCount(t,(a&&a.text)||"")+'.</div>';
+  return h+'</div>';
+}
+
+function renderCheck(){
+  app.innerHTML='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Для преподавателя</b>Проверка кода протокола</div></div></header><div class="wrap"><div class="doc">'+
+  '<p>Введите данные с экрана студента. Код совпадёт, только если фамилия, группа, баллы и число отлучек не исправлены.</p>'+
+  '<label class="f">Фамилия и имя</label><input type="text" id="c1"><label class="f">Группа</label><input type="text" id="c2">'+
+  '<label class="f">Баллы (как на экране, например 31,5)</label><input type="text" inputmode="decimal" id="c3"><label class="f">Отлучки из зала</label><input type="text" inputmode="numeric" id="c4">'+
+  '<label class="f">Код протокола</label><input type="text" id="c5" autocapitalize="characters">'+
+  '<p><button class="btn full" id="cgo">Проверить</button></p><p id="cres" style="font-weight:600"></p><p><a href="./">← На главную</a></p></div></div>';
+  document.getElementById("cgo").onclick=function(){
+    var sc=parseNum(document.getElementById("c3").value),lv=parseInt(document.getElementById("c4").value,10);
+    var c=codeFor(document.getElementById("c1").value,document.getElementById("c2").value,isNaN(sc)?0:sc,isNaN(lv)?0:lv);
+    var ok=c===document.getElementById("c5").value.trim().toUpperCase();
+    var r=document.getElementById("cres");r.textContent=ok?"Код верный: данные протокола не изменены.":"Код не совпадает: данные исправлены или введены с ошибкой.";r.style.color=ok?"#2f6b3a":"#a3271f";
+  };
+}
+
+render();
+})();
+</script>
+</body>
+</html>
