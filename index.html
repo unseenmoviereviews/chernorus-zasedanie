@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#1d2b3a">
-<title>Заседание Правительства Федерации Чернорусь</title>
+<meta name="theme-color" content="#145a28">
+<title>Заседание Правительства Республики Чернорусь</title>
 <style>
 :root{
   --ink:#1d2430; --muted:#5b6472; --paper:#f6f1e6; --card:#fffdf8; --line:#d9cfbb;
-  --navy:#1d2b3a; --navy2:#2a3d52; --gold:#b48a2c; --red:#a3271f; --green:#2f6b3a;
+  --navy:#145a28; --navy2:#1b8234; --gold:#d8c51a; --red:#a3271f; --green:#2f6b3a;
   --serif: Georgia, "Times New Roman", "PT Serif", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
@@ -26,16 +26,18 @@ header.top{background:var(--navy);color:#f3ead6;padding:calc(10px + env(safe-are
   box-shadow:0 2px 0 var(--gold)}
 .topbar{display:flex;align-items:center;gap:10px}
 .topbar .title{flex:1;min-width:0;font-family:var(--serif);font-size:15px;line-height:1.25}
-.topbar .title b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d9c48f;font-weight:normal}
-.timer{font-family:var(--mono);font-size:20px;background:#0f1822;border:1px solid #44566b;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.topbar .title b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f0e920;font-weight:normal}
+.timer{font-family:var(--mono);font-size:20px;background:#0c3418;border:1px solid #3f7a4f;border-radius:6px;padding:4px 8px;white-space:nowrap}
 .timer.warn{color:#ffcf6b;border-color:#ffcf6b}
 .timer.crit{color:#ff8d84;border-color:#ff8d84;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.5}}
-.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#c9d2dc;margin-top:6px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#cfe3d3;margin-top:6px}
 .meta span b{color:#fff}
-.progress{height:4px;background:#0f1822;margin-top:8px;border-radius:2px;overflow:hidden}
+.progress{height:4px;background:#0c3418;margin-top:8px;border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--gold);width:0}
-.emblem{width:40px;height:40px;flex:none}
+.emblem{width:40px;height:43px;flex:none;object-fit:contain}
+.emblem.big-e{width:110px;height:auto;display:block;margin:0 auto}
+.flag{display:block;width:96px;height:auto;margin:10px auto 0;border:1px solid #c9c9c9}
 h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.2}
 h1{font-size:27px;margin:.3em 0 .2em}
 h2{font-size:22px;margin:.2em 0 .4em}
@@ -64,7 +66,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 details.ref{border:1px dashed #b9ad94;border-radius:4px;padding:8px 12px;margin:10px 0;background:#fbf7ee}
 details.ref summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
 .data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.data div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.data>div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
 .data .v{font-family:var(--mono);font-size:20px;color:var(--navy)}
 .data .k{font-size:13px;color:var(--muted);line-height:1.3}
 @media (max-width:480px){.data{grid-template-columns:1fr}}
@@ -75,7 +77,7 @@ details.ref summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;
 .pts{font-weight:normal;color:var(--muted);font-size:13px}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid #c9bea6;border-radius:4px;padding:11px 12px;margin:6px 0;color:var(--ink);min-height:48px}
 .opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid #8b7f66;flex:none;margin-top:1px}
-.opt.sel{border-color:var(--navy);background:#eef2f7}
+.opt.sel{border-color:var(--navy);background:#ebf5ed}
 .opt.sel .dot{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 0 0 3px #fff}
 .citem{background:#fff;border:1px solid #d6cbb4;border-radius:4px;padding:10px 12px;margin:8px 0}
 .citem .ct{margin-bottom:8px}
@@ -87,7 +89,7 @@ details.ref summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;
 .pool button{text-align:left;min-height:46px;padding:10px 12px;border:1px solid #b9ad94;background:#fff;border-radius:4px;color:var(--ink)}
 .pool button.used{opacity:.35}
 .seq{counter-reset:s;margin:10px 0;padding:0;list-style:none}
-.seq li{display:flex;gap:10px;align-items:center;background:#eef2f7;border:1px solid #9fb0c4;border-radius:4px;padding:8px 10px;margin:5px 0;min-height:44px}
+.seq li{display:flex;gap:10px;align-items:center;background:#ebf5ed;border:1px solid #9cc6a6;border-radius:4px;padding:8px 10px;margin:5px 0;min-height:44px}
 .seq li::before{counter-increment:s;content:counter(s);font-family:var(--mono);background:var(--navy);color:#fff;border-radius:3px;min-width:26px;text-align:center;padding:2px 0}
 .seq li span{flex:1}
 .seq li button{border:0;background:transparent;color:var(--red);font-size:20px;min-width:36px;min-height:36px}
@@ -132,7 +134,8 @@ a{color:var(--navy)}
 "use strict";
 var KEY="chernorus_zasedanie_v1";
 var SALT="Plyos-47-DSP";
-var EMBLEM='<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#b48a2c" stroke-width="1.5"/><path d="M20 6 L22.6 13.2 L30 13.4 L24.1 17.9 L26.2 25 L20 20.8 L13.8 25 L15.9 17.9 L10 13.4 L17.4 13.2 Z" fill="#b48a2c"/><path d="M7 28 q3.25 -3 6.5 0 t6.5 0 t6.5 0 t6.5 0" fill="none" stroke="#d9c48f" stroke-width="1.6"/><path d="M8.5 32 q2.9 -2.6 5.8 0 t5.8 0 t5.8 0 t5.8 0" fill="none" stroke="#d9c48f" stroke-width="1.3"/></svg>';
+var EMBLEM='<img class="emblem" src="gerb.webp" alt="Герб Республики Чернорусь">';
+var FLAG='<img class="flag" src="flag.webp" alt="Флаг Республики Чернорусь">';
 
 /* ---------- утилиты ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -185,13 +188,13 @@ function build(seed){
   var gdp=round1(ri(400,1500)/10), pop=ri(20,90);
   var pc=gdp/pop*1000;
   T.push({id:"1c",st:0,type:"num",pts:2,unit:"тыс. руб. на человека",
-    q:"Делегация соседней Южнореченской Республики хвастается: «Наш ВВП "+fmt(gdp)+" трлн руб.». Население республики "+pop+" млн человек. Рассчитайте ВВП на душу населения в тысячах рублей (округлите до целых).",
+    q:"Делегация соседнего Такистана хвастается: «Наш ВВП "+fmt(gdp)+" трлн руб.». Население Такистана "+pop+" млн человек. Рассчитайте ВВП на душу населения в тысячах рублей (округлите до целых).",
     ans:pc,tol:Math.max(1.5,pc*0.01),
     note:"ВВП ÷ население: "+fmt(gdp)+" трлн ÷ "+pop+" млн = "+fmt(pc,0)+" тыс. руб."});
 
   var o1=opts("ВВП на душу населения",["ВВП страны в целом","Численность населения","Площадь территории"]);
   T.push({id:"1d",st:0,type:"mcq",pts:1,
-    q:"Какой показатель лучше всего подходит, чтобы сравнить уровень развития Черноруси и маленькой Южнореченской Республики?",
+    q:"Какой показатель лучше всего подходит, чтобы сравнить уровень развития Черноруси и маленького Такистана?",
     opts:o1.opts,correct:o1.correct,note:"Душевой ВВП убирает разницу в размерах стран."});
 
   var o2=opts("Добыча полезных ископаемых",["Обрабатывающие производства","Сельское хозяйство","Гостиницы и общественное питание"]);
@@ -202,7 +205,7 @@ function build(seed){
   /* ===== Вопрос 2 ===== */
   var cb=[
     {t:"Выпустить в обращение новую банкноту в 5000 рублей",by:"Министр финансов",c:0},
-    {t:"Срочно дать кредит банку «Заозёрный капитал», которому не дают денег другие банки",by:"Министр промышленности",c:0},
+    {t:"Срочно дать кредит банку «Загорский капитал», которому не дают денег другие банки",by:"Министр промышленности",c:0},
     {t:"Отозвать лицензию у банка, который не платит вкладчикам",by:"Министр по делам обманутых",c:0},
     {t:"Продать часть золотовалютных резервов Банка, чтобы поддержать курс рубля",by:"Министр иностранных дел",c:0},
     {t:"Установить официальный курс юаня к рублю на завтра",by:"Министр торговли",c:0},
@@ -212,7 +215,7 @@ function build(seed){
     {t:"Принять федеральный бюджет на следующий год",by:"Председатель Правительства",c:1,note:"Бюджет принимает парламент законом."},
     {t:"Дать Правительству кредит на покрытие дефицита бюджета",by:"Министр финансов",c:1,note:"Закон о центральном банке это прямо запрещает (в России — ст. 22 закона № 86-ФЗ)."},
     {t:"Выдать министру ипотеку под 2% годовых",by:"Министр строительства",c:1,note:"Ипотеку выдают коммерческие банки; центральный банк гражданам кредиты не выдаёт."},
-    {t:"Проверить, как Заозёрная область потратила федеральную субсидию",by:"Министр регионального развития",c:1,note:"Это внешний государственный аудит, работа Счётной палаты."},
+    {t:"Проверить, как Южнозагорская область потратила федеральную субсидию",by:"Министр регионального развития",c:1,note:"Это внешний государственный аудит, работа Счётной палаты."},
     {t:"Заработать в этом году как можно больше прибыли",by:"Министр экономики",c:1,note:"Получение прибыли не является целью центрального банка."}
   ];
   var cbSel=sh(pick(cb.filter(function(x){return x.c===0;}),ri(4,5)).concat(pick(cb.filter(function(x){return x.c===1;}),4))).slice(0,8);
@@ -240,7 +243,7 @@ function build(seed){
 
   var kr=ri(10,22), inf=round1(ri(25,130)/10);
   T.push({id:"3b",st:2,type:"num",pts:2,unit:"процентных пунктов",
-    q:"В Южнореченской Республике ключевая ставка "+kr+"%, годовая инфляция "+fmt(inf)+"%. Примерно чему равна реальная ставка (ставка минус инфляция)? Если она отрицательная, поставьте минус.",
+    q:"В Такистане ключевая ставка "+kr+"%, годовая инфляция "+fmt(inf)+"%. Примерно чему равна реальная ставка (ставка минус инфляция)? Если она отрицательная, поставьте минус.",
     ans:kr-inf,tol:0.11,note:kr+" − "+fmt(inf)+" = "+fmt(kr-inf)+" п.п."});
 
   var pol=[
@@ -276,14 +279,14 @@ function build(seed){
   var inc=ri(180,260), exp=inc+ri(8,30);
   var loan=ri(10,30), mark=[1.5,2,2.5,3][ri(0,3)], rate=14+mark, interest=loan*rate/100;
   T.push({id:"4c",st:3,type:"num",pts:1,unit:"млрд руб.",
-    q:"Бюджет Заозёрной области на год: доходы "+inc+" млрд руб., расходы "+exp+" млрд руб. Каков дефицит бюджета?",
+    q:"Бюджет Южнозагорской области на год: доходы "+inc+" млрд руб., расходы "+exp+" млрд руб. Каков дефицит бюджета?",
     ans:exp-inc,tol:0.01,note:exp+" − "+inc+" = "+(exp-inc)+" млрд руб."});
   T.push({id:"4d",st:3,type:"num",pts:1.5,unit:"млрд руб.",
     q:"Часть дефицита губернатор Тратов закрывает банковским кредитом "+loan+" млрд руб. Банк берёт ключевую ставку 14% плюс "+fmt(mark)+" п.п. Сколько область заплатит процентов за год? (округлите до десятых)",
     ans:interest,tol:0.06,note:loan+" × "+fmt(rate)+"% = "+fmt(interest,2)+" млрд руб. Чем выше ключевая ставка, тем дороже регионам занимать."});
 
   var o7=opts("Нецелевое использование бюджетных средств",["Профицит бюджета","Дотация на выравнивание","Денежная эмиссия"]);
-  T.push({id:"4e",st:3,type:"mcq",pts:1,q:"Счётная палата обнаружила: федеральную субсидию на ремонт школ Заозёрная область потратила на фонтан у здания администрации. Как это квалифицировать?",
+  T.push({id:"4e",st:3,type:"mcq",pts:1,q:"Счётная палата обнаружила: федеральную субсидию на ремонт школ Южнозагорская область потратила на фонтан у здания администрации. Как это квалифицировать?",
     opts:o7.opts,correct:o7.correct});
 
   var sp2=[
@@ -300,7 +303,7 @@ function build(seed){
   T.push({id:"4f",st:3,type:"classify",ppi:0.5,q:"Председатель Счётной палаты П. П. Пересчитов зачитывает положения о палате. Где он ошибся?",cats:["Верно","Неверно"],items:sp2Sel});
 
   /* ===== Вопрос 5 ===== */
-  var org=sh([{t:"Банк Черноруси",c:0},{t:"Счётная палата Черноруси",c:1},{t:"Федеральная служба статистики Черноруси",c:2},{t:"Контрольно-счётная палата Заозёрной области",c:3}]);
+  var org=sh([{t:"Банк Черноруси",c:0},{t:"Счётная палата Черноруси",c:1},{t:"Федеральная служба статистики Черноруси",c:2},{t:"Контрольно-счётная палата Южнозагорской области",c:3}]);
   T.push({id:"5a",st:4,type:"classify",ppi:0.5,q:"Найдите российский оригинал каждого органа.",
     cats:["Банк России","Счётная палата РФ","Росстат","Контрольно-счётный орган субъекта РФ"],items:org});
 
@@ -349,11 +352,11 @@ var STAGES=[
    '<p><b>Задачи экономической политики России:</b> вернуть инфляцию к 4% (Банк России ожидает этого в 2027 году); национальные цели развития до 2030 года и на перспективу до 2036 года (Указ Президента от 07.05.2024 № 309): технологическое лидерство, устойчивая и динамичная экономика, цифровая трансформация и другие. По проекту бюджета на 2027–2029 годы (внесён в Госдуму 30.09.2026): расходы 2027 года 48,8 трлн руб., доходы 43,3 трлн, дефицит 5,5 трлн; базовая цена нефти $50 за баррель; нулевой первичный структурный дефицит к 2029 году; 6,4 трлн руб. на нацпроекты технологического лидерства и инфраструктуру. С 2026 года ставка НДС — 22%.</p></details>'+
    '<p class="small">Настоящий Совет директоров Банка России соберётся 18 декабря 2026 года. Своё решение вы сможете сравнить с его решением.</p>',
   speech:{who:"Министр финансов Г. С. Копейкин-Рублёв",t:"Предлагаю снизить ставку хотя бы до приличных значений. Председатель Банка напоминает, что голосует Совет директоров, а не министр финансов. Чай подадут после голосования."}},
- {n:4,min:9,title:"О бюджетах Заозёрной области и проверке Счётной палаты",who:"Докладчик: Председатель Счётной палаты П. П. Пересчитов",
+ {n:4,min:9,title:"О бюджетах Южнозагорской области и проверке Счётной палаты",who:"Докладчик: Председатель Счётной палаты П. П. Пересчитов",
   brief:'<p><b>Бюджетная система</b> Черноруси, как и российская (Бюджетный кодекс РФ, ст. 10), имеет три уровня: федеральный бюджет и бюджеты государственных внебюджетных фондов; бюджеты субъектов и территориальных фондов ОМС; местные бюджеты. Бюджет субъекта утверждает его законодательное собрание законом, местный — представительный орган муниципалитета решением. Деньги между уровнями передают через <b>межбюджетные трансферты</b>.</p>'+
    '<details class="ref" open><summary>Российский оригинал: Счётная палата РФ</summary>'+
    '<p>Федеральный закон от 05.04.2013 № 41-ФЗ «О Счётной палате Российской Федерации». Счётная палата — постоянно действующий высший орган внешнего государственного аудита (контроля), подотчётный Федеральному Собранию. Председателя назначает Государственная Дума по представлению Президента; с 2022 года палату возглавляет Борис Ковальчук. В 2025 году палата завершила 293 мероприятия. Нарушения она фиксирует в отчётах, направляет представления и предписания, материалы о возможных преступлениях передаёт в правоохранительные органы. В субъектах и муниципалитетах работают свои контрольно-счётные органы.</p></details>',
-  speech:{who:"Губернатор Заозёрной области В. С. Тратов (письмом, на заседание не явился)",t:"Все средства потрачены правильно. Особенно те, что на фонтан."}},
+  speech:{who:"Губернатор Южнозагорской области В. С. Тратов (письмом, на заседание не явился)",t:"Все средства потрачены правильно. Особенно те, что на фонтан."}},
  {n:5,min:4,title:"Сверка с оригиналом",who:"Секретарь заседания",
   brief:'<p>Черноруси не существует. Все цифры и правила, с которыми вы работали, взяты из России. Сопоставьте органы двух стран и проверьте, что вы помните о российском оригинале.</p>',
   speech:{who:"Секретарь заседания",t:"Протокол будет подписан после этого вопроса. Возражения против протокола принимаются в письменном виде в течение трёх рабочих лет."}}
@@ -411,10 +414,10 @@ function render(){
 }
 
 function renderStart(){
-  app.innerHTML='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Федерация Чернорусь</b>Аппарат Правительства</div></div></header>'+
-  '<div class="wrap"><div class="doc hero"><div class="grif">ДСП</div>'+EMBLEM.replace('class="emblem"','class="emblem" style="width:76px;height:76px"')+
+  app.innerHTML='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Республика Чернорусь</b>Аппарат Правительства</div></div></header>'+
+  '<div class="wrap"><div class="doc hero"><div class="grif">ДСП</div>'+EMBLEM.replace('class="emblem"','class="emblem big-e"')+FLAG+
   '<div class="kicker" style="margin-top:8px">Протокол № 47/ДСП · '+new Date().toLocaleDateString("ru-RU")+'</div>'+
-  '<h1>Заседание Правительства Федерации Чернорусь</h1>'+
+  '<h1>Заседание Правительства Республики Чернорусь</h1>'+
   '<p class="small">Повестка: состояние национальной экономики, Центральный банк, бюджеты субъектов и муниципалитетов, Счётная палата</p></div>'+
   '<div class="doc"><p class="lead">Чернорусь устроена почти так же, как Россия: федерация с субъектами и муниципалитетами, свой центральный банк, своя Счётная палата. Все цифры на заседании взяты из реальной статистики России за 2025–2026 годы.</p>'+
   '<p>Вы назначены временно исполняющим обязанности советника Правительства по экономике. В повестке пять вопросов, на каждый отведено своё время, всего около 40 минут.</p>'+
@@ -551,7 +554,7 @@ function renderResult(){
   var code=codeFor(S.name,S.group,sc,S.leaves);
   var dec=S.tasks.filter(function(t){return t.type==="decision";})[0],da=S.ans[dec.id]||{};
   var h='<header class="top"><div class="wrap topbar">'+EMBLEM+'<div class="title"><b>Протокол № 47/ДСП</b>Заседание закрыто</div></div></header><div class="wrap">';
-  h+='<div class="doc hero"><div class="grif">ДСП</div><div class="kicker">Выписка из протокола заседания Правительства</div><h2>'+esc(S.name)+'</h2><div class="small">'+esc(S.group)+' · временно исполняющий обязанности советника по экономике</div>'+
+  h+='<div class="doc hero"><div class="grif">ДСП</div>'+FLAG+'<div class="kicker">Выписка из протокола заседания Правительства</div><h2>'+esc(S.name)+'</h2><div class="small">'+esc(S.group)+' · временно исполняющий обязанности советника по экономике</div>'+
     '<div style="margin:16px 0 4px" class="big">'+fmt(sc)+' / '+fmt(mx,0)+'</div><div class="small">баллов, '+p+'%</div><div class="mark">Оценка: '+mark(p)+'</div>'+
     '<div class="small">Код протокола</div><div class="code">'+code+'</div></div>';
   h+='<div class="doc"><h3>Сведения о заседании</h3><table class="res">'+
@@ -567,7 +570,7 @@ function renderResult(){
   h+='<div class="doc"><h3>Разбор заданий</h3>';
   S.tasks.forEach(function(t){h+=review(t);});
   h+='<div class="sig"><div>Секретарь заседания</div><div>Председатель Правительства<br>А. И. Полумесяцев</div></div></div>';
-  h+='<p class="small" style="text-align:center;margin:10px 0 30px">Федерация Чернорусь, Тихий Плёс, Министерство учёта министерств, Заозёрная область и все министры вымышлены. Данные взяты у Росстата, Банка России, Минэкономразвития и Счётной палаты РФ.</p></div>';
+  h+='<p class="small" style="text-align:center;margin:10px 0 30px">Республика Чернорусь, Черногорск, Южнозагорская область, Такистан, Министерство учёта министерств и все министры вымышлены. Название, герб и флаг Черноруси взяты из компьютерных игр ArmA 2 и DayZ. Данные взяты у Росстата, Банка России, Минэкономразвития и Счётной палаты РФ.</p></div>';
   app.innerHTML=h;
 }
 
