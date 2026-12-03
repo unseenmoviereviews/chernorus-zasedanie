@@ -97,6 +97,7 @@ details.ref summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;
 .numrow{display:flex;gap:8px;align-items:center}
 .numrow input{max-width:220px}
 .numrow .u{color:var(--muted)}
+.numrow .sign{flex:none;min-width:48px;min-height:46px;border:1px solid #b9ad94;background:#faf6ec;border-radius:4px;font-size:20px;color:var(--ink)}
 .counter{font-size:13px;color:var(--muted);text-align:right;margin-top:4px}
 .counter.ok{color:var(--green)}
 .footer-actions{margin:20px 0 30px}
@@ -261,7 +262,7 @@ function build(seed){
 
   var kr=ri(10,22), inf=round1(ri(25,130)/10);
   T.push({id:"3b",st:2,type:"num",pts:2,unit:"процентных пунктов",
-    q:"В Такистане ключевая ставка "+kr+"%, годовая инфляция "+fmt(inf)+"%. Примерно чему равна реальная ставка (ставка минус инфляция)? Если она отрицательная, поставьте минус.",
+    q:"В Такистане ключевая ставка "+kr+"%, годовая инфляция "+fmt(inf)+"%. Примерно чему равна реальная ставка (ставка минус инфляция)? Если она отрицательная, поставьте минус кнопкой ±.",
     ans:kr-inf,tol:0.11,note:kr+" − "+fmt(inf)+" = "+fmt(kr-inf)+" п.п."});
 
   var pol=[
@@ -526,10 +527,11 @@ function renderTask(t,num){
     box.querySelectorAll(".pool button").forEach(function(b){b.onclick=function(){var cur=(S.ans[t.id]||[]).slice();if(cur.indexOf(b.dataset.k)<0)cur.push(b.dataset.k);setAns(t.id,cur);renderTask(t,num);};});
     box.querySelectorAll(".seq li button").forEach(function(b){b.onclick=function(){var cur=(S.ans[t.id]||[]).filter(function(k){return k!==b.dataset.k;});setAns(t.id,cur);renderTask(t,num);};});
   } else if(t.type==="num"){
-    h+='<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="n_'+t.id+'" value="'+esc(a==null?"":a)+'" placeholder="Ответ"><span class="u">'+esc(t.unit)+'</span></div>';
+    h+='<div class="numrow"><button type="button" class="sign" id="s_'+t.id+'" aria-label="Поставить или убрать минус">±</button><input type="text" inputmode="decimal" autocomplete="off" id="n_'+t.id+'" value="'+esc(a==null?"":a)+'" placeholder="Ответ"><span class="u">'+esc(t.unit)+'</span></div>';
     box.innerHTML=h;
     var inp=document.getElementById("n_"+t.id);
     inp.oninput=function(){inp.value=inp.value.replace(/[^0-9,.\-−]/g,"").replace("−","-");setAns(t.id,inp.value);};
+    document.getElementById("s_"+t.id).onclick=function(){var v=inp.value.trim();inp.value=v.charAt(0)==="-"?v.slice(1):"-"+v;setAns(t.id,inp.value);};
   } else if(t.type==="decision"){
     a=a||{opt:null,text:""};
     t.opts.forEach(function(o,i){h+='<button class="opt'+(a.opt===i?" sel":"")+'" data-i="'+i+'"><span class="dot"></span><span>'+esc(o)+'</span></button>';});
