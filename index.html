@@ -122,6 +122,24 @@ table.res td:last-child{text-align:right;font-family:var(--mono);white-space:now
 a{color:var(--navy)}
 .hidden{display:none}
 .stampline{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.gbar{display:flex;gap:6px;margin:8px 0 12px}
+.gbar span{flex:1;text-align:center;font-family:var(--mono);font-size:13px;padding:4px 0;border-radius:3px;background:#e9e3d3;color:var(--muted)}
+.gbar .cur{background:var(--navy);color:#fff}.gbar .ok{background:#cfe8d4;color:var(--green)}.gbar .mid{background:#f3e7b8;color:#7a6410}.gbar .bad{background:#f2d0cc;color:var(--red)}
+.gcard,.gres{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:12px}
+.gres.ok{border-left:4px solid var(--green)}.gres.mid{border-left:4px solid #c9a227}.gres.bad{border-left:4px solid var(--red)}
+.gres h3{margin-top:6px}
+.gnews{font-family:var(--serif);font-size:18px;line-height:1.35;margin:.4em 0 .8em}
+.gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:8px 0}
+.gstats div{background:#f6f1e6;border-radius:4px;padding:6px 8px}
+.gstats span{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.gstats b{font-family:var(--mono);font-size:16px;color:var(--navy);font-weight:normal}
+.gslider{margin:14px 0}
+.gval{font-family:var(--mono);font-size:44px;text-align:center;color:var(--navy);line-height:1.1}
+.gslider input[type=range]{width:100%;height:44px;margin:6px 0;accent-color:var(--navy2)}
+.gscale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.gbtns{display:flex;gap:6px;margin:10px 0 6px}
+.gbtns button{flex:1;min-height:44px;border:1px solid #b9ad94;background:#faf6ec;border-radius:4px;font-family:var(--mono);color:var(--ink)}
+.grule{font-family:var(--mono);font-size:15px;background:#fff;border:1px dashed var(--navy);padding:8px 10px;border-radius:4px}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -132,7 +150,7 @@ a{color:var(--navy)}
 <script>
 (function(){
 "use strict";
-var KEY="chernorus_zasedanie_v1";
+var KEY="chernorus_zasedanie_v2";
 var SALT="Plyos-47-DSP";
 var EMBLEM='<img class="emblem" src="gerb.webp" alt="Герб Республики Чернорусь">';
 var FLAG='<img class="flag" src="flag.webp" alt="Флаг Республики Чернорусь">';
@@ -303,24 +321,18 @@ function build(seed){
   T.push({id:"4f",st:3,type:"classify",ppi:0.5,q:"Председатель Счётной палаты П. П. Пересчитов зачитывает положения о палате. Где он ошибся?",cats:["Верно","Неверно"],items:sp2Sel});
 
   /* ===== Вопрос 5 ===== */
-  var org=sh([{t:"Банк Черноруси",c:0},{t:"Счётная палата Черноруси",c:1},{t:"Федеральная служба статистики Черноруси",c:2},{t:"Контрольно-счётная палата Южнозагорской области",c:3}]);
-  T.push({id:"5a",st:4,type:"classify",ppi:0.5,q:"Найдите российский оригинал каждого органа.",
-    cats:["Банк России","Счётная палата РФ","Росстат","Контрольно-счётный орган субъекта РФ"],items:org});
-
-  var ru=[
-    {t:"Ключевая ставка Банка России после заседания 23 октября 2026 года — 14%",c:0},
-    {t:"Закон о Банке России (№ 86-ФЗ) принят в 2002 году",c:0},
-    {t:"Цель Банка России по инфляции — 4%",c:0},
-    {t:"Закон о Счётной палате РФ (№ 41-ФЗ) принят в 2013 году",c:0},
-    {t:"Бюджетная система России состоит из трёх уровней",c:0},
-    {t:"Банк России подчиняется Правительству РФ",c:1,note:"По Конституции (ст. 75) Банк России защищает устойчивость рубля независимо от других органов власти."},
-    {t:"С 2026 года основная ставка НДС в России — 25%",c:1,note:"С 2026 года — 22%."},
-    {t:"В 2025 году добыча полезных ископаемых была крупнейшей отраслью в ВВП России",c:1,note:"Крупнейшая — обрабатывающие производства (14,9% против 9,5%)."},
-    {t:"Председателя Банка России назначает Президент своим указом",c:1,note:"Назначает Государственная Дума по представлению Президента."}];
-  var nT2=ri(3,4);
-  var ruSel=sh(pick(ru.filter(function(x){return x.c===0;}),nT2).concat(pick(ru.filter(function(x){return x.c===1;}),6-nT2)));
-  T.push({id:"5b",st:4,type:"classify",ppi:0.5,q:"Проверка по российскому оригиналу: верно или нет?",cats:["Верно","Неверно"],items:ruSel});
-
+  var EV=[
+    {t:"Рубль за месяц подешевел на 20%. Импортные товары и комплектующие дорожают.",di:2.5,dg:-0.2},
+    {t:"Рекордный урожай зерна и овощей. Продукты в магазинах дешевеют.",di:-1.5,dg:0.3},
+    {t:"Правительство решило дополнительно потратить 3 трлн руб. на выплаты и стройки. Министр финансов доволен.",di:1.5,dg:0.8},
+    {t:"Мировой кризис: спрос на чернорусский экспорт упал, заводы сокращают смены.",di:-1.0,dg:-2.0},
+    {t:"С 1 января повышается НДС. Магазины заранее переписывают ценники.",di:1.2,dg:-0.2},
+    {t:"Бум потребительских кредитов: за полгода их выдали на 40% больше. Люди скупают технику и машины.",di:1.3,dg:0.6},
+    {t:"Нефть подорожала, рубль укрепился на 15%. Импорт дешевеет.",di:-1.5,dg:0.5},
+    {t:"Опрос Банка: население ждёт инфляцию 14% в следующем году и торопится потратить зарплату.",di:1.5,dg:0.1}];
+  T.push({id:"5a",st:4,type:"game",pts:10,
+    q:"Пять кварталов подряд в Черноруси что-то случается. В каждом раунде прочитайте новость и показатели, ползунком установите ключевую ставку и объявите решение.",
+    events:pick(EV,5),init:{rate:14,infl:round1(6.6+R()),gdp:round1(0.6+R()*0.8)}});
   return T;
 }
 
@@ -339,7 +351,7 @@ var STAGES=[
    '<p>Федеральный закон от 10.07.2002 № 86-ФЗ «О Центральном банке Российской Федерации (Банке России)». Цели (ст. 3): защита и обеспечение устойчивости рубля; развитие и укрепление банковской системы; обеспечение стабильности и развитие национальной платёжной системы; развитие финансового рынка; обеспечение его стабильности. Получение прибыли целью не является.</p>'+
    '<p>По Конституции (ст. 75) устойчивость рубля Банк России обеспечивает независимо от других органов власти. Председателя назначает Государственная Дума по представлению Президента на 5 лет. Решения по ключевой ставке принимает Совет директоров. Цель по инфляции — 4%.</p></details>',
   speech:{who:"Председатель Банка И. М. Ставкина",t:"За неделю до заседания министры прислали в Банк четырнадцать поручений. Прошу советника по экономике определить, какие из них вообще можно выполнить."}},
- {n:3,min:12,title:"О ключевой ставке и задачах экономической политики",who:"Закрытая часть: Совет директоров Банка Черноруси",
+ {n:3,min:11,title:"О ключевой ставке и задачах экономической политики",who:"Закрытая часть: Совет директоров Банка Черноруси",
   brief:'<p><b>Ключевая ставка</b> — процент, под который центральный банк на неделю даёт деньги банкам и принимает у них депозиты. От неё зависят ставки по кредитам и вкладам во всей экономике. Центральный банк ведёт <b>денежно-кредитную политику</b>: инфляция, ставка, устойчивость финансовой системы. Правительство и парламент ведут <b>бюджетную, налоговую и структурную политику</b>.</p>'+
    '<details class="ref" open><summary>Материалы к голосованию (реальные данные России на ноябрь 2026 года)</summary>'+
    '<div class="data"><div><div class="v">14,00%</div><div class="k">ключевая ставка: снижена до 14% 24 июля, сохранена 11 сентября и 23 октября</div></div>'+
@@ -357,9 +369,12 @@ var STAGES=[
    '<details class="ref" open><summary>Российский оригинал: Счётная палата РФ</summary>'+
    '<p>Федеральный закон от 05.04.2013 № 41-ФЗ «О Счётной палате Российской Федерации». Счётная палата — постоянно действующий высший орган внешнего государственного аудита (контроля), подотчётный Федеральному Собранию. Председателя назначает Государственная Дума по представлению Президента; с 2022 года палату возглавляет Борис Ковальчук. В 2025 году палата завершила 293 мероприятия. Нарушения она фиксирует в отчётах, направляет представления и предписания, материалы о возможных преступлениях передаёт в правоохранительные органы. В субъектах и муниципалитетах работают свои контрольно-счётные органы.</p></details>',
   speech:{who:"Губернатор Южнозагорской области В. С. Тратов (письмом, на заседание не явился)",t:"Все средства потрачены правильно. Особенно те, что на фонтан."}},
- {n:5,min:4,title:"Сверка с оригиналом",who:"Секретарь заседания",
-  brief:'<p>Черноруси не существует. Все цифры и правила, с которыми вы работали, взяты из России. Сопоставьте органы двух стран и проверьте, что вы помните о российском оригинале.</p>',
-  speech:{who:"Секретарь заседания",t:"Протокол будет подписан после этого вопроса. Возражения против протокола принимаются в письменном виде в течение трёх рабочих лет."}}
+ {n:5,min:7,title:"Ручное управление ставкой",who:"Деловая игра: Совет директоров Банка Черноруси",
+  brief:'<p>Пять кварталов подряд в экономике Черноруси что-то происходит. В каждом раунде вы читаете новость, смотрите на показатели и ползунком устанавливаете ключевую ставку. После объявления видно, что через квартал стало с инфляцией, ростом ВВП и безработицей. Следующая новость приходит уже в ту экономику, которая получилась после вашего решения.</p>'+
+   '<details class="ref" open><summary>Правило Банка Черноруси (упрощённое правило Тейлора)</summary>'+
+   '<p class="grule">ставка ≈ 9% + 1,5 × (инфляция − 4) + 0,5 × (рост ВВП − 1,5)</p>'+
+   '<p>9% — нейтральная ставка: при ней Банк экономику не разгоняет и не тормозит. Если инфляция выше цели на 1 п.п., ставку поднимают примерно на 1,5 п.п. Если экономика растёт быстрее 1,5% в год, ставку немного повышают, если медленнее — немного снижают. За раунд: отклонение от ориентира до 1 п.п. — 2 балла, до 2 п.п. — 1 балл, больше — 0.</p></details>',
+  speech:{who:"Председатель Банка И. М. Ставкина",t:"Министров на эту часть заседания не пускаем. Звонки министра финансов не принимаем до конца квартала."}}
 ];
 
 /* ---------- античит ---------- */
@@ -394,6 +409,7 @@ function score(t){var a=S.ans[t.id];
   if(t.type==="num"){var x=parseNum(a);return(!isNaN(x)&&Math.abs(x-t.ans)<=t.tol)?t.pts:0;}
   if(t.type==="classify"){var s=0;t.items.forEach(function(it,i){if(a&&a[i]===it.c)s+=t.ppi;});return s;}
   if(t.type==="order"){if(!a||!a.length)return 0;var ok=0;t.correct.forEach(function(k,i){if(a[i]===k)ok++;});return Math.round(t.pts*ok/t.correct.length*10)/10;}
+  if(t.type==="game"){if(!a||!a.rounds)return 0;var gs=gStates(t),gp=0;a.rounds.forEach(function(r,i){gp+=gPts(r.rate-gs[i].rec);});return gp;}
   if(t.type==="decision"){if(!a||a.opt==null)return 0;var txt=(a.text||"").trim();if(txt.length<t.minLen)return 0;return kwCount(t,txt)>=2?t.pts:t.pts/2;}
   return 0;}
 function stageTasks(i){return S.tasks.filter(function(t){return t.st===i;});}
@@ -475,6 +491,7 @@ function answered(t){var a=S.ans[t.id];
   if(t.type==="classify")return a&&t.items.every(function(_,i){return a[i]!=null;});
   if(t.type==="order")return a&&a.length===t.items.length;
   if(t.type==="num")return a!=null&&String(a).trim()!=="";
+  if(t.type==="game")return !!(a&&a.rounds&&a.rounds.length===t.events.length);
   if(t.type==="decision")return a&&a.opt!=null&&(a.text||"").trim().length>=t.minLen;
   return a!=null;}
 
@@ -484,6 +501,7 @@ function renderTask(t,num){
   var box=document.getElementById("t_"+t.id);if(!box)return;
   var a=S.ans[t.id];
   var h='<div class="tnum">ЗАДАНИЕ '+STAGES[t.st].n+'.'+num+'</div><div class="q">'+esc(t.q)+' <span class="pts">('+fmt(maxPts(t))+' б.)</span></div>';
+  if(t.type==="game"){renderGame(t,num,box,h);return;}
   if(t.type==="mcq"){
     t.opts.forEach(function(o,i){h+='<button class="opt'+(a===i?" sel":"")+'" data-i="'+i+'"><span class="dot"></span><span>'+esc(o)+'</span></button>';});
     box.innerHTML=h;
@@ -524,6 +542,65 @@ function renderTask(t,num){
     box.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var cur=S.ans[t.id]||{opt:null,text:""};cur.opt=Number(b.dataset.i);cur.text=ta.value;setAns(t.id,cur);
       box.querySelectorAll(".opt").forEach(function(x){x.classList.toggle("sel",x===b);});};});
   }
+}
+
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function gRec(s){return Math.round(clamp(9+1.5*(s.infl-4)+0.5*(s.gdp-1.5),6,24)*4)/4;}
+function gUnemp(g){return round1(clamp(2.2-0.45*(g-1),1.8,9));}
+function gPts(d){d=Math.abs(d);return d<=1?2:d<=2?1:0;}
+function gStates(t){
+  var a=S.ans[t.id]||{},rs=a.rounds||[],st=[],cur={rate:t.init.rate,infl:t.init.infl,gdp:t.init.gdp};
+  for(var i=0;i<t.events.length;i++){
+    var e=t.events[i],s={rate:cur.rate,infl:round1(clamp(cur.infl+e.di,1.5,20)),gdp:round1(clamp(cur.gdp+e.dg,-6,6))};
+    s.unemp=gUnemp(s.gdp);s.rec=gRec(s);st.push(s);
+    var r=rs[i];if(!r)break;
+    var d=r.rate-s.rec;
+    cur={rate:r.rate,infl:round1(clamp(s.infl+(4-s.infl)*0.25-0.45*d,1.5,20)),gdp:round1(clamp(s.gdp+(1.5-s.gdp)*0.3-0.35*d,-6,6))};
+    s.after={infl:cur.infl,gdp:cur.gdp,unemp:gUnemp(cur.gdp)};
+  }
+  return st;}
+function gVerdict(d){
+  if(d<-2)return{c:"bad",h:"Слишком мягко",t:"Кредиты остались дешёвыми, спрос не остыл, цены продолжают расти. Министр финансов аплодирует, вкладчики забирают деньги из банков и идут в магазины."};
+  if(d<-1)return{c:"mid",h:"Мягковато",t:"Инфляция снижается медленнее, чем могла бы."};
+  if(d<=1)return{c:"ok",h:"Точно в цель",t:"Ставка соответствует ситуации: инфляция движется к цели, экономика не проваливается."};
+  if(d<=2)return{c:"mid",h:"Жестковато",t:"Цены успокаиваются, но кредиты для бизнеса стали заметно дороже."};
+  return{c:"bad",h:"Слишком жёстко",t:"Кредиты почти никто не берёт, заводы откладывают инвестиции, растёт безработица. Губернатор Тратов пишет гневное письмо."};}
+function gStat(l,v){return '<div><span>'+l+'</span><b>'+v+'</b></div>';}
+function renderGame(t,num,box,h){
+  var a=S.ans[t.id]||{},rs=a.rounds||[],st=gStates(t),i=rs.length,n=t.events.length,k;
+  h+='<div class="gbar">';
+  for(k=0;k<n;k++){var c="";if(k<i){var p=gPts(rs[k].rate-st[k].rec);c=p===2?"ok":p===1?"mid":"bad";}else if(k===i)c="cur";h+='<span class="'+c+'">'+(k+1)+'</span>';}
+  h+='</div>';
+  if(a.show!=null&&rs[a.show]){
+    var j=a.show,s=st[j],r=rs[j],d=r.rate-s.rec,v=gVerdict(d);
+    h+='<div class="gres '+v.c+'"><div class="kicker">Квартал '+(j+1)+' · решение объявлено</div><h3>'+v.h+' <span class="pts">+'+gPts(d)+' б.</span></h3>'+
+      '<p>Ваша ставка <b>'+fmt(r.rate,2)+'%</b>, ориентир по правилу Банка <b>'+fmt(s.rec,2)+'%</b>.</p><p>'+v.t+'</p>'+
+      '<div class="kicker">Через квартал</div><div class="gstats">'+gStat("Инфляция",fmt(s.infl)+'% → '+fmt(s.after.infl)+'%')+gStat("Рост ВВП",fmt(s.gdp)+'% → '+fmt(s.after.gdp)+'%')+gStat("Безработица",fmt(s.unemp)+'% → '+fmt(s.after.unemp)+'%')+'</div></div>'+
+      '<button class="btn full" id="gnext">'+(i<n?"Следующий квартал":"Итоги игры")+'</button>';
+    box.innerHTML=h;
+    document.getElementById("gnext").onclick=function(){var c2=S.ans[t.id];delete c2.show;setAns(t.id,c2);renderTask(t,num);};
+    return;}
+  if(i>=n){
+    var gsc=score(t);h+='<div class="gres '+(gsc>=7?'ok':gsc>=4?'mid':'bad')+'"><h3>Игра окончена: '+fmt(gsc)+' из '+fmt(t.pts,0)+' баллов</h3><table class="res">';
+    for(k=0;k<n;k++)h+='<tr><td>'+(k+1)+'. '+esc(t.events[k].t)+'</td><td>'+fmt(rs[k].rate,2)+'% / '+fmt(st[k].rec,2)+'%</td></tr>';
+    h+='</table><p class="small">Ваша ставка / ориентир по правилу Банка.</p></div>';
+    box.innerHTML=h;return;}
+  var s2=st[i],e=t.events[i],v0=a.draft!=null?a.draft:s2.rate,dev=s2.infl-4;
+  h+='<div class="gcard"><div class="kicker">Квартал '+(i+1)+' из '+n+' · срочная новость</div><p class="gnews">'+esc(e.t)+'</p>'+
+    '<div class="gstats">'+gStat("Инфляция (оценка)",fmt(s2.infl)+'%')+gStat("Отклонение от цели 4%",(dev>=0?"+":"")+fmt(dev)+' п.п.')+gStat("Рост ВВП",fmt(s2.gdp)+'%')+gStat("Безработица",fmt(s2.unemp)+'%')+gStat("Ставка сейчас",fmt(s2.rate,2)+'%')+'</div>'+
+    '<div class="gslider"><div class="gval" id="gv"></div><input type="range" id="gr" min="5" max="25" step="0.25" value="'+v0+'" aria-label="Ключевая ставка"><div class="gscale"><span>5%</span><span>15%</span><span>25%</span></div>'+
+    '<div class="gbtns"><button type="button" data-d="-1">−1</button><button type="button" data-d="-0.25">−0,25</button><button type="button" data-d="0.25">+0,25</button><button type="button" data-d="1">+1</button></div><div class="small" id="gdiff"></div></div>'+
+    '<button class="btn full" id="gok">Объявить решение</button></div>';
+  box.innerHTML=h;
+  var rg=document.getElementById("gr"),gv=document.getElementById("gv"),gd=document.getElementById("gdiff");
+  function upd(x,sv){x=Math.round(clamp(x,5,25)*4)/4;rg.value=x;gv.textContent=fmt(x,2)+"%";var df=x-s2.rate;
+    gd.textContent=df===0?"Ставка без изменений":(df>0?"Повышение":"Снижение")+" на "+fmt(Math.abs(df),2)+" п.п. ("+Math.round(Math.abs(df)*100)+" б.п.)";
+    if(sv){var c3=S.ans[t.id]||{};c3.rounds=c3.rounds||[];c3.draft=x;setAns(t.id,c3);}}
+  upd(Number(v0),false);
+  rg.oninput=function(){upd(Number(rg.value),true);};
+  box.querySelectorAll(".gbtns button").forEach(function(b){b.onclick=function(){upd(Number(rg.value)+Number(b.dataset.d),true);};});
+  document.getElementById("gok").onclick=function(){var x=Number(rg.value);
+    confirmBox("Объявить ставку "+fmt(x,2)+"%?","<p>Изменить решение после объявления нельзя.</p>","Объявить",function(){var c4=S.ans[t.id]||{};c4.rounds=c4.rounds||[];c4.rounds.push({rate:x});c4.show=c4.rounds.length-1;delete c4.draft;setAns(t.id,c4);renderTask(t,num);});};
 }
 
 function finishStage(auto){
@@ -580,6 +657,7 @@ function review(t){
   else if(t.type==="num")h+='<div class="ans">Ваш ответ: '+(a?esc(a):"—")+'. Верно: '+esc(t.note||fmt(t.ans))+'</div>';
   else if(t.type==="order")h+='<div class="ans">Верный порядок: '+t.correct.map(function(k){return esc(t.items.filter(function(x){return x.k===k;})[0].t);}).join(" → ")+'.'+(t.note?" "+esc(t.note):"")+'</div>';
   else if(t.type==="classify"){h+='<div class="ans">';t.items.forEach(function(it,i){var ok=a&&a[i]===it.c;h+=(ok?"✓ ":"✗ ")+esc(it.t)+": "+esc(t.cats[it.c])+(it.note&&!ok?" ("+esc(it.note)+")":"")+"<br>";});h+=(t.note?esc(t.note):"")+'</div>';}
+  else if(t.type==="game"){var gs2=gStates(t),ar=(a&&a.rounds)||[];h+='<div class="ans">';t.events.forEach(function(e,k){var r=ar[k];h+=(k+1)+'. '+esc(e.t)+' '+(r?'Ставка '+fmt(r.rate,2)+'%, ориентир '+fmt(gs2[k].rec,2)+'%, '+gPts(r.rate-gs2[k].rec)+' б.':'Раунд не сыгран.')+'<br>';});h+='</div>';}
   else if(t.type==="decision")h+='<div class="ans">Длина обоснования: '+((a&&a.text)||"").trim().length+' знаков, упомянуто показателей: '+kwCount(t,(a&&a.text)||"")+'.</div>';
   return h+'</div>';
 }
